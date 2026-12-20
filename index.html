@@ -264,8 +264,8 @@ video.fit{object-fit:contain}
           <h3 class="btitle">제조 휴머노이드 핵심 AI</h3>
           <div class="card">
             <p><b>도전:</b> 제조 현장에서 사람과 함께 일하는 휴머노이드의 핵심 AI 개발</p>
-            <p>과학기술정보통신부·IITP AI Star Fellowship(지역 산학 트랙) 과제에서 김성호 교수님 연구실과 함께, 시뮬레이션에서 학습한 동작을 실제 로봇으로 옮기는 일(sim-to-real)과 사람 곁에서 일하는 로봇의 안전을 맡고 있습니다.</p>
-            <p>IROC 대회를 준비하며 데이터상으로 맞아 보이던 모델이 실제 트랙에서는 다르게 움직였던 경험이, 지금은 휴머노이드에서 같은 질문으로 이어지고 있습니다.</p>
+            <p>과학기술정보통신부·IITP AI Star Fellowship(지역 산학 트랙) 과제에서 김성호 교수님 연구실과 함께, 시뮬레이션에서 학습한 동작을 실제 로봇으로 이전하는 sim-to-real과 사람과 협업하는 로봇의 안전을 맡고 있습니다.</p>
+            <p>IROC 대회를 준비하며 오프라인 지표상 정확해 보이던 모델이 실제 트랙에서는 다르게 주행한 경험이, 지금은 휴머노이드에서 같은 질문으로 이어지고 있습니다.</p>
           </div>
         </div>
       </div>
@@ -274,12 +274,12 @@ video.fit{object-fit:contain}
     <!-- DRIVING -->
     <section class="view" id="v-driving" data-view="driving" hidden aria-labelledby="d-t">
       <div><div class="cat">2026 IROC 국제로봇올림피아드 AI 자율주행 · 2026.08–11</div><h2 class="ttl" id="d-t">Autonomous Driving</h2>
-      <p class="hook">같은 장애물 앞에서도 코스에 따라 멈추거나 피하도록, 코스마다 직접 운전해 데이터를 쌓았습니다.</p></div>
+      <p class="hook">같은 장애물 앞에서도 코스에 따라 멈추거나 피하도록, 코스마다 직접 운전해 데이터를 수집했습니다.</p></div>
 
       <div class="block stack">
         <div class="car" aria-roledescription="carousel" aria-label="대회장 연습 주행 영상">
           <figure data-cap="대회장 연습 주행: 로터리 — 정지선 앞 접근, 진입, 섬 회전, 출구"><video src="media/prac_rotary.mp4" poster="media/prac_rotary.jpg" muted loop playsinline preload="metadata"></video></figure>
-          <figure data-cap="대회장 연습 주행: 흰 판 앞에서 정지, 치우면 다시 출발"><video src="media/prac_stop.mp4" poster="media/prac_stop.jpg" muted loop playsinline preload="metadata"></video></figure>
+          <figure data-cap="대회장 연습 주행: 흰 판 앞 정지, 제거 후 재출발"><video src="media/prac_stop.mp4" poster="media/prac_stop.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="대회장 연습 주행: 3차선 장애물 구간"><video src="media/prac_lane3.mp4" poster="media/prac_lane3.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="대회장 연습 주행: 종이컵 S자 통로"><video src="media/prac_sline.mp4" poster="media/prac_sline.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="대회장 연습 주행: 우회전 → 직진 → 후진 주차 (주행은 학습 모델, 후진 주차는 규칙 기반)"><video src="media/prac_parking.mp4" poster="media/prac_parking.jpg" muted loop playsinline preload="metadata"></video></figure>
@@ -298,25 +298,25 @@ video.fit{object-fit:contain}
               <table class="jt">
                 <thead><tr><th>발견한 문제</th><th>판단</th><th>처리</th></tr></thead>
                 <tbody>
-                  <tr><td>한 번 멈추면 다시 출발하지 않음</td><td>의도한 정지와 순간 멈춤이 같은 정지 라벨로 섞임</td><td>짧은 정지 62구간을 주행 라벨로 고침</td></tr>
-                  <tr><td>같은 주행인데 세션마다 스로틀 라벨 크기가 다름</td><td>엔코더가 없어 라벨이 실제 속도를 나타내지 않음</td><td>주행 라벨을 모터가 도는 범위로 고정 (편차 σ 0.11 → 0.01)</td></tr>
-                  <tr><td>가까운 장애물 앞 행동이 코스마다 반대</td><td>LiDAR 거리만으로는 멈출지 피할지 정할 수 없음</td><td>코스별 데이터 분리 학습을 통해 코스마다 별도 모델 적용</td></tr>
-                  <tr><td>대회장에서 연습 때와 속도가 다름</td><td>모델이 아니라 모터 출력의 문제</td><td>재학습 없이 코스별 출력 게인만 조정</td></tr>
-                  <tr><td>직전 조향을 베끼는 기준선이 오프라인 오차 최저</td><td>개루프 평가는 매 프레임 사람 조향을 넣어 줘서 모델 실수가 쌓이지 않음</td><td>속도를 고정하고 모델 출력을 되먹이는 부분 폐루프로 조향만 비교</td></tr>
+                  <tr><td>정지 후 재출발 불가</td><td>의도적 정지와 순간 정지가 동일 정지 라벨로 혼재</td><td>짧은 정지 62구간을 주행 라벨로 수정</td></tr>
+                  <tr><td>동일 주행에서 세션별 스로틀 라벨 크기 상이</td><td>엔코더 부재로 라벨이 실제 속도를 반영하지 못함</td><td>주행 라벨을 모터 구동 대역으로 고정 (편차 σ 0.11 → 0.01)</td></tr>
+                  <tr><td>근접 장애물 앞 행동이 코스별로 상반</td><td>LiDAR 거리만으로는 정지·회피 결정 불가</td><td>코스별 데이터 분리 학습을 통해 코스마다 별도 모델 적용</td></tr>
+                  <tr><td>대회장에서 연습 시와 주행 속도 상이</td><td>모델이 아닌 모터 출력 문제</td><td>재학습 없이 코스별 출력 게인만 조정</td></tr>
+                  <tr><td>직전 조향 복사 기준선이 오프라인 오차 최저</td><td>개루프 평가는 매 프레임 사람 조향을 입력하여 모델 오차가 누적되지 않음</td><td>속도 고정 상태에서 모델 출력을 되먹이는 부분 폐루프로 조향만 비교</td></tr>
                 </tbody>
               </table></div>
             <div class="span"><b>결과:</b><ul>
               <li><b>실차 검증:</b> 모터 예열·배터리 전압 일정 조건에서 대회장 전 구간 연속 주행 (2분 8초)</li>
               <li><b>개루프 낙관 확인:</b> 자기 출력 되먹임 시 조향 오차 41~67% 증가</li>
               <li><b>대회 후 교정:</b> 개루프 열세에도 부분 폐루프 1위인 직전 조향 노이즈 모델로 새 트랙 실차 7/8 완주</li></ul></div>
-            <div class="span"><p>공개된 E2E 플래너 오픈소스(ADS-Skynet/e2e-planner)를 엔코더 없는 JetRacer에 맞게 확장하고, 카메라 차선 특징에 2D LiDAR 5섹터 입력을 더했습니다. 카메라·LiDAR 입력에서 조향과 스로틀까지 한 모델이 정합니다.</p></div>
+            <div class="span"><p>공개된 E2E 플래너 오픈소스(ADS-Skynet/e2e-planner)를 엔코더 없는 JetRacer에 맞게 확장하고, 카메라 차선 특징에 2D LiDAR 5섹터 입력을 추가했습니다. 각 모델이 카메라·LiDAR 입력으로부터 조향과 스로틀을 함께 출력합니다.</p></div>
           </div>
         </div>
       </div>
 
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="데이터 수집 영상">
-          <figure data-cap="3차선 수집 코스: 흰 판과 벽 배치를 바꿔 가며 직접 운전"><video src="media/col_lane3.mp4" poster="media/col_lane3.jpg" muted loop playsinline preload="metadata"></video></figure>
+          <figure data-cap="3차선 수집 코스: 흰 판·벽 배치를 변경하며 직접 운전"><video src="media/col_lane3.mp4" poster="media/col_lane3.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="로터리 수집 화면: 1.4m 장애물 정지·출발 녹화 중 (LEFT_TURN = 로터리 토큰의 원본 이름, 2배속)"><video src="media/col_rotary.mp4" poster="media/col_rotary.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="일반 코스 수집 화면: 대회장에서 녹화 (토큰 0, normal_rught_left_now.csv, 2배속)"><video src="media/col_normal.mp4" poster="media/col_normal.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="일반 코스 구멍 구간 수집 화면 (토큰 0, normal_hole.csv, 2배속)"><video src="media/col_hole.mp4" poster="media/col_hole.jpg" muted loop playsinline preload="metadata"></video></figure>
@@ -324,19 +324,19 @@ video.fit{object-fit:contain}
           <figure data-cap="터널 구간 수집 화면: 오른쪽 벽 (PARKING = 터널에 쓴 토큰 5의 원본 이름, tunnel_right_wall.csv, 2배속)"><video src="media/col_tunnel.mp4" poster="media/col_tunnel.jpg" muted loop playsinline preload="metadata"></video></figure>
         </div>
         <div class="txt">
-          <h3 class="btitle">데이터 수집: 3차선과 로터리를 어떻게 쌓았나</h3>
+          <h3 class="btitle">데이터 수집: 3차선·로터리 수집 방식</h3>
           <div class="card">
-            <p>게임패드로 직접 운전하며 웹 뷰어의 녹화(REC) 버튼으로 구간을 잘라 저장했습니다. 한 행은 차선 격자·LiDAR 5섹터·정지선 객체와 그 순간의 조향·스로틀이고, 초당 약 9.3행씩 쌓였습니다. 코스마다 시나리오 토큰을 붙였습니다(일반 0, 로터리 1, 3차선 2, 터널 5).</p>
-            <p><b>3차선:</b> 첫 줄 장애물은 항상 오른쪽으로, 둘째 줄은 빈 곳에 따라 ① 작은 좌회전 ② 직진 ③ 큰 좌회전으로 피하는 규칙을 정하고, 벽·기둥 배치를 바꿔 가며 랩을 반복했습니다.</p>
-            <p><b>로터리:</b> 오른쪽 선을 따라 도는 세션을 쌓은 뒤 세션별 조향을 다시 봤습니다. 선에 붙어 길게 누른 세션은 하나뿐이었고, 나머지는 회전 중 조향 0 비율이 46~70%로 스틱을 끊어 눌렀습니다. 그래서 선 따라가기 보강과 장애물 정지·출발 데이터를 따로 더했습니다.</p>
+            <p>게임패드로 직접 운전하며 웹 뷰어의 녹화(REC) 버튼으로 구간 단위로 저장했습니다. 한 행은 차선 격자·LiDAR 5섹터·정지선 객체와 그 순간의 조향·스로틀이고, 초당 약 9.3행씩 기록되었습니다. 코스마다 시나리오 토큰을 부여했습니다(일반 0, 로터리 1, 3차선 2, 터널 5).</p>
+            <p><b>3차선:</b> 첫 줄 장애물은 항상 오른쪽으로, 둘째 줄은 빈 곳에 따라 ① 작은 좌회전 ② 직진 ③ 큰 좌회전으로 피하는 규칙을 정하고, 벽·기둥 배치를 변경하며 랩을 반복했습니다.</p>
+            <p><b>로터리:</b> 오른쪽 선을 따라 도는 세션을 수집한 뒤 세션별 조향을 다시 분석했습니다. 선을 따라 조향을 연속 입력한 세션은 1개뿐이었고, 나머지는 회전 중 조향 0 비율이 46~70%로 스틱을 단속적으로 조작했습니다. 이에 선 따라가기 보강 데이터와 장애물 정지·출발 데이터를 별도로 추가했습니다.</p>
           </div>
         </div>
       </div>
 
       <div class="block wide">
         <div class="car" data-full aria-roledescription="carousel" aria-label="3차선·로터리 수집 경로">
-          <figure data-cap="3차선은 이렇게 쌓았습니다: 첫 장애물은 오른쪽으로 피하고, 둘째 줄에서 ① 작은 좌 11랩 · ② 직진 8랩 · ③ 큰 좌 16랩 (분류 불확실 9랩)"><img class="fit" src="media/dc_lane3.png" alt="3차선 수집 랩의 경로: 우회전 뒤 작은 좌회전, 직진, 큰 좌회전" loading="lazy"></figure>
-          <figure data-cap="로터리는 이렇게 쌓였습니다: A 오른쪽 선을 보며 코너를 따라 돌기, B 정면 장애물을 보고 늦게 크게 꺾기"><img class="fit" src="media/dc_rotary.png" alt="로터리 우회전 수집 방식 A와 B의 경로" loading="lazy"></figure>
+          <figure data-cap="3차선 수집 방식: 첫 장애물 우측 회피, 둘째 줄 ① 작은 좌회전 11랩 · ② 직진 8랩 · ③ 큰 좌회전 16랩 (분류 불확실 9랩)"><img class="fit" src="media/dc_lane3.png" alt="3차선 수집 랩의 경로: 우회전 뒤 작은 좌회전, 직진, 큰 좌회전" loading="lazy"></figure>
+          <figure data-cap="로터리 수집 방식: A 오른쪽 선 기준 코너 추종, B 정면 장애물 기준 늦은 시점의 큰 조향"><img class="fit" src="media/dc_rotary.png" alt="로터리 우회전 수집 방식 A와 B의 경로" loading="lazy"></figure>
         </div>
       </div>
 
@@ -354,15 +354,15 @@ video.fit{object-fit:contain}
           <figure data-cap="대회 TASK 3: 상자 속 인형 집어 꺼내기"><video src="media/grc_task3.mp4" poster="media/grc_task3.jpg" muted loop playsinline preload="metadata"></video></figure>
         </div>
         <div class="txt">
-          <h3 class="btitle">외부 촉각 센서 없이 강체와 연성체를 함께 잡기</h3>
+          <h3 class="btitle">외부 촉각 센서 없는 강체·연성체 겸용 파지</h3>
           <div class="card">
             <p><b>역할:</b> Subteam Leader</p>
             <p class="skills"><b>Skills:</b> SOLIDWORKS 랙-피니언 설계, Dynamixel 부하·속도 기반 접촉 감지, 3D 프린팅</p>
             <div><b>도전:</b><ul>
-              <li>Ø100mm·1kg 원기둥을 들어 올릴 만큼 세게 잡기</li>
-              <li>스펀지 같은 연성체는 찌그러뜨리지 않기, 외부 촉각 센서 없이</li></ul></div>
+              <li>Ø100mm·1kg 원기둥을 들어 올릴 파지력 확보</li>
+              <li>외부 촉각 센서 없이 스펀지 등 연성체 변형 방지</li></ul></div>
             <p><b>결과:</b> 2025 Physical AI 로봇 그리퍼 챌린지 은상 · BOM $150 미만</p>
-            <p>6축 로봇 엔드이펙터용 랙-피니언 그리퍼를 설계했습니다. XC430 모터를 위치 제어 모드로 쓰면서 부하(Present Load)와 속도를 제어 루프마다 읽고, 부하가 80%를 넘거나 거의 멈춘 채 10.1% 이상 걸리는 상태가 두 번 이어지면 접촉으로 판단해 목표 위치를 그 자리로 고정합니다.</p>
+            <p>6축 로봇 엔드이펙터용 랙-피니언 그리퍼를 설계했습니다. XC430 모터를 위치 제어 모드로 사용하면서 부하(Present Load)와 속도를 제어 루프마다 읽고, 부하가 80%를 초과하거나 정지에 가까운 상태에서 10.1% 이상인 상태가 2회 연속되면 접촉으로 판단해 목표 위치를 현재 위치로 고정합니다.</p>
           </div>
         </div>
       </div>
@@ -374,11 +374,11 @@ video.fit{object-fit:contain}
           <figure data-cap="SOLIDWORKS FEA: 랙 응력 집중부"><img class="fit" src="media/gr_fea.jpg" alt="그리퍼 랙의 Von Mises 응력 해석 결과" loading="lazy"></figure>
         </div>
         <div class="txt">
-          <h3 class="btitle">FEA로 다시 그린 랙</h3>
+          <h3 class="btitle">FEA 기반 랙 보강 설계</h3>
           <div class="card">
-            <p><b>도전:</b> 1kg을 들 때 랙에 몰리는 집중 하중</p>
+            <p><b>도전:</b> 1kg 파지 시 랙에 집중되는 하중</p>
             <p><b>결과:</b> 최대 Von Mises 응력 67% 감소 (보강 전 대비)</p>
-            <p>SOLIDWORKS FEA로 응력이 몰리는 부분을 찾아 취약부 두께를 3mm 늘렸고, 해석 결과를 실제 구동 시험과 맞춰 봤습니다.</p>
+            <p>SOLIDWORKS FEA로 응력 집중부를 찾아 취약부 두께를 3mm 늘렸고, 해석 결과를 실제 구동 시험과 비교했습니다.</p>
             <p class="skills"><b>Skills:</b> SOLIDWORKS Simulation(FEA), 응력 집중부 보강</p>
           </div>
         </div>
@@ -389,9 +389,9 @@ video.fit{object-fit:contain}
           <figure data-cap="테스트: 스펀지 파지"><video src="media/gr_sponge.mp4" poster="media/gr_sponge.jpg" muted loop playsinline preload="metadata"></video></figure>
         </div>
         <div class="txt">
-          <h3 class="btitle">테스트: 강체와 연성체를 같은 로직으로</h3>
+          <h3 class="btitle">테스트: 단일 제어 로직의 강체·연성체 파지</h3>
           <div class="card">
-            <p>대회 전, 같은 제어 로직으로 1kg 원통형 캔(강체)과 스펀지(연성체)를 잡아 봤습니다. 접촉을 감지하면 목표 위치를 현재 위치로 고정해 더 조이지 않고 그 자리에서 붙잡습니다.</p>
+            <p>대회 전, 같은 제어 로직으로 1kg 원통형 캔(강체)과 스펀지(연성체)로 파지 시험을 했습니다. 접촉을 감지하면 목표 위치를 현재 위치로 고정해 추가 파지력을 가하지 않고 접촉 위치에서 파지합니다.</p>
           </div>
         </div>
       </div>
@@ -402,20 +402,20 @@ video.fit{object-fit:contain}
       <div><div class="cat">2025 경남 글로벌 혁신 페스타 자율로봇 경진대회 · 최우수상 2개 분야</div><h2 class="ttl" id="m-t">Mobile Robot</h2></div>
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="무한궤도 로봇 영상">
-          <figure data-cap="배틀럼블 경기: 카메라로 블록을 찾아 그리퍼로 집는 무한궤도 로봇"><video src="media/gn_battle.mp4" poster="media/gn_battle.jpg" muted loop playsinline preload="metadata"></video></figure>
+          <figure data-cap="배틀럼블 경기: 카메라 블록 탐색·그리퍼 파지 무한궤도 로봇"><video src="media/gn_battle.mp4" poster="media/gn_battle.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="배틀럼블 경기장"><img src="media/c_battle.jpg" alt="배틀럼블 경기장" loading="lazy"></figure>
           <figure data-cap="RViz: 경기장 지도 위 로봇 위치와 주행 경로(초록 점선)"><img class="fit" src="media/gn_map.jpg" alt="RViz 점유 격자 지도에 표시된 로봇 위치와 주행 경로" loading="lazy"></figure>
         </div>
         <div class="txt">
-          <h3 class="btitle">비전으로 블록을 찾아 집어 오는 무한궤도 로봇</h3>
+          <h3 class="btitle">비전 기반 블록 탐색·파지 무한궤도 로봇</h3>
           <div class="card">
             <p><b>역할:</b> 시스템 통합·제어 (Subteam Member)</p>
             <p class="skills"><b>Skills:</b> OpenCR 펌웨어(Embedded C), ROS 2 노드 수정, Nav2 통합, EKF 센서 퓨전, Dynamixel 그리퍼 연동</p>
             <div><b>도전:</b><ul>
-              <li>무한궤도가 미끄러져 바퀴 회전만으로는 위치가 틀어짐</li>
-              <li>차동구동용 주행 명령(/cmd_vel)에는 그리퍼를 움직일 자리가 없음</li></ul></div>
+              <li>무한궤도 슬립으로 바퀴 회전 기반 위치 추정 오차 발생</li>
+              <li>차동구동용 주행 명령(/cmd_vel)에 그리퍼 제어 필드 부재</li></ul></div>
             <p><b>결과:</b> 임무수행로봇·배틀럼블 분야 최우수상(경상남도지사상) · OpenCR 50 Hz 모터 루프 위에서 주행·그리퍼 통합</p>
-            <p>TurtleBot3 기반 로봇의 OpenCR 펌웨어(Embedded C)와 ROS 2 노드를 수정했습니다. 차동구동이라 쓰이지 않던 /cmd_vel의 linear.y에 다이나믹셀 그리퍼를 등록해 주행과 그리퍼를 한 메시지로 제어하고, 지터 필터로 토픽 충돌과 모터 손상을 막았습니다. 휠 오도메트리와 IMU는 EKF로 융합해 슬립 속 위치 추정을 보완했습니다.</p>
+            <p>TurtleBot3 기반 로봇의 OpenCR 펌웨어(Embedded C)와 ROS 2 노드를 수정했습니다. 차동구동에서 사용하지 않는 /cmd_vel의 linear.y에 다이나믹셀 그리퍼를 등록해 주행과 그리퍼를 한 메시지로 제어하고, 지터 필터로 토픽 충돌과 모터 손상을 방지했습니다. 휠 오도메트리와 IMU는 EKF로 융합해 슬립 상황의 위치 추정을 보완했습니다.</p>
           </div>
         </div>
       </div>
