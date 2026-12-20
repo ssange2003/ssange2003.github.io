@@ -271,7 +271,7 @@ video.fit{object-fit:contain}
           <div class="card">
             <div><h4 class="sec">도전</h4><p>제조 현장에서 사람과 함께 일하는 휴머노이드의 핵심 AI 개발</p></div>
             <p>과학기술정보통신부·IITP AI Star Fellowship(지역 산학 트랙) 과제에서 김성호 교수님 연구실과 함께, 시뮬레이션에서 학습한 동작을 실제 로봇으로 이전하는 sim-to-real과 사람과 협업하는 로봇의 안전을 맡고 있습니다.</p>
-            <p>IROC 대회를 준비하며 오프라인 지표상 정확해 보이던 모델이 실제 트랙에서는 다르게 주행한 경험이, 지금은 휴머노이드에서 같은 질문으로 이어지고 있습니다.</p>
+            <p>IROC 대회를 준비하며 오프라인 지표상 정확해 보이던 모델이 실제 트랙에서는 다르게 주행한 경험이, 지금은 휴머노이드에서 '오프라인 지표가 실제 동작을 보장하는가'라는 질문으로 이어지고 있습니다.</p>
           </div>
         </div>
       </div>
@@ -298,7 +298,7 @@ video.fit{object-fit:contain}
             <div><h4 class="sec">도전</h4><ul>
               <li><b>상충 판단:</b> 동일 장애물에 대해 코스별로 판단이 상이</li>
               <li><b>라벨 오염:</b> 엔코더 없는 모터로 인해 스로틀 0 라벨에 의도적 정지와 모터 끊김 혼재</li>
-              <li><b>평가 함정:</b> 직전 조향 복사 기준선이 오프라인 오차 최저</li></ul></div>
+              <li><b>평가 함정:</b> 직전 조향 복사 기준선이 오프라인 오차가 가장 낮게 나옴</li></ul></div>
             <div><h4 class="sec">해결</h4><ul>
               <li><b>정지 재정의:</b> 스로틀 0이 약 2초 이상 지속된 구간만 정지로 라벨링</li>
               <li><b>속도 매핑:</b> 스로틀 라벨을 모터 구동 대역으로 압축하여 주행 속도 고정</li>
@@ -374,11 +374,11 @@ video.fit{object-fit:contain}
               <li><b>센서리스 힘 제어:</b> 외부 촉각센서 없이 모터 부하 피드백만으로 접촉 감지 및 파지력 제어</li>
               <li><b>부하 신호 신뢰성 확보:</b> 백래시·마찰에 의한 부하값 왜곡을 최소화한 동력 전달 구조 설계</li></ul></div>
             <div><h4 class="sec">해결</h4><ul>
-              <li><b>부하 기반 제어:</b> 부하 800 임계 도달 시 물체 감지 → 유지 부하로 자동 전환하여 물체 변형 방지</li>
+              <li><b>부하 기반 제어:</b> 부하 80% 임계 도달 시 물체 감지 → 유지 부하로 자동 전환하여 물체 변형 방지</li>
               <li><b>레지스터 접근:</b> 레지스터에 직접 접근하여 데이터 누락 방지 및 통신 응답 속도 극대화</li>
-              <li><b>기구 설계:</b> 랙 집중하중 FEA 해석을 통해 랙-피니언 단점 보완 및 제작</li></ul></div>
+              <li><b>기구 설계:</b> 랙 응력 집중을 FEA로 확인해 취약부 보강 후 제작</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
-              <li><b>적응형 파지 성공:</b> 대상체 제약 없는 파지 성공</li>
+              <li><b>적응형 파지 성공:</b> 1kg 캔(강체)·스펀지(연성체)·대회 과제 물체 파지</li>
               <li><b>경제성 확보:</b> 최소한의 결합부품과 모터 피드백만을 활용한 제어로 BOM $150 미만으로 제작비 절감</li></ul></div>
             <p class="span">6축 로봇 엔드이펙터용 랙-피니언 그리퍼를 설계했습니다.</p>
             <p class="span">XC430 모터를 위치 제어 모드로 사용하면서 부하(Present Load)와 속도를 제어 루프마다 읽고, 부하가 80%를 초과하거나 정지에 가까운 상태에서 10.1% 이상인 상태가 2회 연속되면 접촉으로 판단해 목표 위치를 현재 위치로 고정합니다.</p>
@@ -388,7 +388,7 @@ video.fit{object-fit:contain}
       <div class="block wide rev">
         <div class="car" aria-roledescription="carousel" aria-label="그리퍼 설계 자료">
           <figure data-cap="랙-피니언 그리퍼 모델링"><img class="fit" src="media/gr_model.jpg" alt="랙-피니언 그리퍼 3D 모델" loading="lazy"></figure>
-          <figure data-cap="3D 프린팅 실물: 정면, 랙 위에 얹힌 양쪽 조"><img class="fit" src="media/gr_build_front.jpg" alt="3D 프린팅으로 출력해 조립한 랙-피니언 그리퍼 정면" loading="lazy"></figure>
+          <figure data-cap="3D 프린팅 실물: 정면, 랙 위에 얹힌 양쪽 집게(jaw)"><img class="fit" src="media/gr_build_front.jpg" alt="3D 프린팅으로 출력해 조립한 랙-피니언 그리퍼 정면" loading="lazy"></figure>
           <figure data-cap="3D 프린팅 실물: 윗면, 피니언과 맞물린 두 랙"><img class="fit" src="media/gr_build_top.jpg" alt="위에서 본 그리퍼 내부: 피니언과 두 랙" loading="lazy"></figure>
           <figure data-cap="SOLIDWORKS FEA: 랙 응력 집중부"><img class="fit" src="media/gr_fea.jpg" alt="그리퍼 랙의 Von Mises 응력 해석 결과" loading="lazy"></figure>
         </div>
@@ -434,7 +434,7 @@ video.fit{object-fit:contain}
               <li><b>비선형 시스템 상태 추정:</b> 무한궤도 로봇 특유의 슬립과 마찰 불균형으로 인해 발생하는 비선형적 주행 오차 해결</li></ul></div>
             <div><h4 class="sec">해결</h4><ul>
               <li><b>펌웨어 안정성 강화:</b> 신호 간섭 확인·차단 조건부 로직을 통해 토픽 충돌에 의한 하드웨어 파손 차단</li>
-              <li><b>센서 퓨전 최적화:</b> 적분 차수에 따른 오차 확산 특성 분석을 통해 가속도 데이터는 False, 각속도 데이터는 True로 설정하여 주행 신뢰성 확보</li></ul></div>
+              <li><b>센서 퓨전 최적화:</b> 적분 차수에 따른 오차 확산 특성 분석을 통해 EKF 입력에서 가속도 데이터는 False, 각속도 데이터는 True로 설정하여 주행 신뢰성 확보</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
               <li><b>주행 직진성 확보:</b> 회전 편향 실시간 보정을 통해 나선형 궤적 꼬임 현상 제거</li>
               <li><b>안정적 파지:</b> 모든 임무에서 안정적으로 작동하는 그리퍼 시스템 및 알고리즘 개발</li></ul></div>
