@@ -292,8 +292,6 @@ video.fit{object-fit:contain}
           <figure data-cap="대회장 연습 주행: 종이컵 S자 통로"><video src="media/prac_sline.mp4" poster="media/prac_sline.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="대회장 연습 주행: 우회전 → 직진 → 후진 주차 (주행은 학습 모델, 후진 주차는 규칙 기반)"><video src="media/prac_parking.mp4" poster="media/prac_parking.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="대회장 연습 주행: 우회전 → 터널 → 탈출 → 마지막 T 주차 (터널 주행은 학습 모델, 탈출·T 주차는 규칙 기반)"><video src="media/prac_tunnel.mp4" poster="media/prac_tunnel.jpg" muted loop playsinline preload="metadata"></video></figure>
-          <figure data-cap="처리 시간 로그 10-27 (전처리 CPU, 웹 뷰어 켬): 차선 인식 seg 101.5 ms, 뷰어 제외 한 프레임 122.4 ms (첫 프레임 제외 5프레임 평균, 터미널 출력을 이미지로 옮김)"><img class="fit" src="media/log_fps_1027.png" alt="10월 27일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
-          <figure data-cap="처리 시간 로그 10-28 (전처리 GPU, 웹 뷰어 끔): 차선 인식 seg 70.0 ms, 한 프레임 91.7 ms (첫 프레임 제외 9프레임 평균). 나머지 단계 합은 20.9 → 21.7 ms로 그대로"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">E2E 자율주행: 같은 장애물도 코스마다 다르게 판단</h3>
@@ -304,7 +302,7 @@ video.fit{object-fit:contain}
             <p class="span">같은 게인으로는 어떤 구간에서는 너무 빠르고 어떤 구간에서는 차가 움직이지 않았고, 잘 달리던 모델에 다음 날 수집한 데이터를 추가하자 정지하지 않던 구간에서 멈추는 것을 발견했습니다. 실제 명령은 "모델 출력 × 게인"인데, 엔코더가 없어 모터 예열과 배터리 전압에 따라 같은 속도에도 날마다 다른 스로틀이 기록되어 모델 출력 자체가 흔들린다고 판단했습니다.</p>
             <p class="span">그래서 주행 시작·끝과 잠깐 서 있는 순간의 0이 정지 정답이 되지 않도록 0이 약 2초 이상 이어진 구간만 정지로 남기고, 주행 스로틀은 멈추지 않는 최소 대역으로 통일한 뒤, 구간마다 모델과 게인을 따로 두어 저속이 유리한 구간에서는 의도적으로 느리게 달리게 했습니다. 휠 엔코더나 IMU를 다는 방법도 검토했지만, 모델이 직전 조향을 가장 크게 참조하고 있었고 실제로 IMU를 넣은 모델도 방향을 ±36° 바꿔 넣어도 꺾는 방향이 바뀌지 않아, 센서보다 정답 라벨을 먼저 고쳤습니다.</p>
             <p class="span">로터리 데이터에서 다음 조향 정답의 99.4%가 직전 조향과 같아, 크게 돌아 차선이 시야에서 빠지면 모델이 직전 조향을 그대로 따라 하는 것을 발견했습니다. 그래서 드롭아웃·지연·결정 유지 후처리도 비교했지만 반대로 꺾거나 쓸데없이 꺾는 비율이 함께 늘어, 학습 때만 직전 조향 입력에 노이즈(σ 1.0)를 섞어 센서를 읽도록 했고, 노이즈 유무는 개루프가 아닌 부분 폐루프로 비교했습니다.</p>
-            <p class="span">정지선이 5프레임 중 3프레임에서 보여야 코스 모델이 전환되는데, 프레임이 느려 정지선을 보고도 전환이 늦었습니다. 단계별 처리 시간 로그에서 차선 인식이 한 프레임의 대부분을 차지했고, 추론은 이미 GPU였지만 그 앞의 이미지 전처리를 CPU가 하고 있어 전처리만 GPU로 옮겼습니다.</p>
+            <p class="span">정지선 전환이 늦어지는 원인을 실행 로그로 찾아 차선 인식 전처리만 GPU로 옮겼습니다(아래 처리 속도).</p>
           </div>
           <div class="card c3">
             <div><h4 class="sec">도전</h4><p>엔코더 없는 저가형 JetRacer에서, 직접 운전해 모은 데이터를 가공·학습하여 코스마다 다른 주행 판단을 내리는 자율주행 구현</p></div>
@@ -349,6 +347,24 @@ video.fit{object-fit:contain}
           <h3 class="btitle">데이터 가공: 속도 매핑</h3>
           <div class="card">
             <p>코스·수집일마다 다른 주행 스로틀 라벨을 모터 구동 대역으로 압축하여 하나의 대역으로 통일. 주행 라벨 표준편차 0.108 → 0.0097.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="car" aria-roledescription="carousel" aria-label="처리 시간 로그와 전처리 코드">
+          <figure data-cap="수정 전 로그 (10-27, 웹 뷰어 켬): 차선 인식 seg 101.5 ms, 뷰어 제외 한 프레임 122.4 ms (첫 프레임 제외 5프레임 평균, 터미널 출력을 이미지로 옮김)"><img class="fit" src="media/log_fps_1027.png" alt="10월 27일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
+          <figure data-cap="lane_seg.py 수정 전후: CPU NumPy 정규화(4번 배열 순회) → uint8 그대로 GPU로 보내 GPU에서 변환·정규화 (코드 원문, 줄 번호 표기)"><img class="fit" src="media/code_laneseg_gpu.png" alt="lane_seg.py 전처리 수정 전후 코드" loading="lazy"></figure>
+          <figure data-cap="수정 후 로그 (10-28, 웹 뷰어 끔): 차선 인식 seg 70.0 ms, 한 프레임 91.7 ms (첫 프레임 제외 9프레임 평균). 나머지 단계 합은 20.9 → 21.7 ms로 그대로"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
+        </div>
+        <div class="txt">
+          <h3 class="btitle">처리 속도: 실행 로그로 병목을 찾아 전처리만 GPU로</h3>
+          <div class="card">
+            <p>정지선은 최근 5프레임 중 3프레임에서 검출돼야 확정되므로, 프레임이 느리면 정지선을 보고도 코스 모델 전환이 늦어집니다.</p>
+            <p>실행 로그의 단계별 처리 시간을 직접 비교해, 차선 인식(seg)이 101.5 ms로 뷰어를 뺀 한 프레임 122.4 ms의 83%를 차지하는 병목임을 찾았습니다.</p>
+            <p>먼저 보드 전원 모드를 MAXN SUPER로 올려 봤지만 셧다운이 나, 시스템 전체 대신 병목 단계만 고치기로 했습니다.</p>
+            <p>lane_seg.py를 직접 읽어 보니 차선 인식 추론은 이미 GPU였고, 그 직전 전처리(실수 변환·/255·평균 빼기·표준편차 나누기)를 CPU가 512×1024×3 배열을 네 번 훑으며 하고 있어, 입력을 uint8 그대로 GPU로 보내고 변환·정규화를 GPU에서 하도록 바꿨습니다.</p>
+            <p>뷰어 효과를 뺀 같은 기준으로 수정 전 → 후 seg 101.5 → 70.0 ms, 한 프레임 122.4 → 91.7 ms(8.2 → 10.9 FPS)였고, 나머지 단계 합은 20.9 → 21.7 ms로 그대로였습니다.</p>
           </div>
         </div>
       </div>
