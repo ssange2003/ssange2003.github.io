@@ -163,6 +163,10 @@ video.fit{object-fit:contain}
 .btitle{background:var(--band);padding:22px 20px;text-align:center;font-size:22px;font-weight:700;color:var(--navy)}
 .card{background:var(--band);padding:22px 24px;display:grid;gap:14px;font-size:16px}
 .card b{color:var(--navy)}
+.card.c3{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px;align-items:start}
+.card.c3 .span{grid-column:1/-1}
+@media (max-width:900px){.card.c3{grid-template-columns:minmax(0,1fr)}}
+.block.stack .car.r43 .stage{max-width:720px}
 .card h4.sec{margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line);font-size:18px;font-weight:700;color:var(--navy);letter-spacing:.02em}
 .card h4.sec+ul{margin-top:0}
 .card .skills{color:var(--muted)}
@@ -291,21 +295,21 @@ video.fit{object-fit:contain}
         </div>
         <div class="txt">
           <h3 class="btitle">E2E 자율주행: 같은 장애물도 코스마다 다르게 판단</h3>
-          <div class="card cols">
+          <div class="card c3">
             <div class="span"><p><b>역할:</b> 데이터 수집·처리·학습 단독 수행, 센서 퓨전 (Subteam Member)</p></div>
-            <div class="span"><h4 class="sec">도전</h4><ul>
+            <div><h4 class="sec">도전</h4><ul>
               <li><b>상충 판단:</b> 동일 장애물에 대해 코스별로 판단이 상이</li>
               <li><b>라벨 오염:</b> 엔코더 없는 모터로 인해 스로틀 0 라벨에 의도적 정지와 모터 끊김 혼재</li>
               <li><b>평가 함정:</b> 직전 조향 복사 기준선이 오프라인 오차 최저</li></ul></div>
-            <div class="span"><h4 class="sec">해결</h4><ul>
+            <div><h4 class="sec">해결</h4><ul>
               <li><b>정지 재정의:</b> 스로틀 0이 약 2초 이상 지속된 구간만 정지로 라벨링<span class="why">정지 후 재출발 불가 → 의도적 정지와 순간 정지가 동일 정지 라벨로 혼재</span></li>
               <li><b>속도 매핑:</b> 스로틀 라벨을 모터 구동 대역으로 압축하여 주행 속도 고정<span class="why">세션별 스로틀 라벨 크기 상이 → 엔코더 부재로 라벨이 실제 속도를 반영하지 못함</span><span class="why">대회장 주행 속도 상이 → 재학습 없이 코스별 출력 게인만 조정</span></li>
               <li><b>코스 분리:</b> 코스별 데이터 분리 학습을 통해 코스마다 별도 모델 적용<span class="why">근접 장애물 앞 행동이 코스별로 상반 → LiDAR 거리만으로는 정지·회피 결정 불가</span></li>
               <li><b>평가 교체:</b> 속도 고정 상태에서 조향만 부분 폐루프로 비교<span class="why">직전 조향 복사 기준선이 오프라인 오차 최저 → 개루프 평가는 모델 오차가 누적되지 않음</span></li></ul></div>
-            <div class="span"><h4 class="sec">결과</h4><ul>
+            <div><h4 class="sec">결과</h4><ul>
               <li><b>실차 검증:</b> 모터 예열·배터리 전압 일정 조건에서 대회장 전 구간 연속 주행 (2분 8초)</li></ul></div>
             <div class="span"><p>공개된 E2E 플래너 오픈소스(ADS-Skynet/e2e-planner)를 엔코더 없는 JetRacer에 맞게 확장하고, 카메라 차선 특징에 2D LiDAR 5섹터 입력을 추가했습니다.</p>
-            <p>각 모델이 카메라·LiDAR 입력으로부터 조향과 스로틀을 함께 출력합니다.</p></div>
+            <p class="span">각 모델이 카메라·LiDAR 입력으로부터 조향과 스로틀을 함께 출력합니다.</p></div>
           </div>
         </div>
       </div>
@@ -355,7 +359,7 @@ video.fit{object-fit:contain}
     <!-- GRIPPER -->
     <section class="view" id="v-gripper" data-view="gripper" hidden aria-labelledby="g-t">
       <div><div class="cat">2025 Physical AI 로봇 그리퍼 챌린지 · 은상(디지털융합대학장상)</div><h2 class="ttl" id="g-t">Robotic Gripper</h2></div>
-      <div class="block">
+      <div class="block stack">
         <div class="car r43" aria-roledescription="carousel" aria-label="그리퍼 대회 영상">
           <figure data-cap="대회 TASK 1: 정육면체 상자 집어 들기 (2배속)"><video src="media/grc_box.mp4" poster="media/grc_box.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="대회 TASK 1: 사각뿔 집어 들어 올리기 (2배속)"><video src="media/grc_pyramid.mp4" poster="media/grc_pyramid.jpg" muted loop playsinline preload="metadata"></video></figure>
@@ -365,8 +369,8 @@ video.fit{object-fit:contain}
         </div>
         <div class="txt">
           <h3 class="btitle">외부 촉각 센서 없는 강체·연성체 겸용 파지</h3>
-          <div class="card">
-            <p><b>역할:</b> Subteam Leader</p>
+          <div class="card c3">
+            <p class="span"><b>역할:</b> Subteam Leader</p>
             <div><h4 class="sec">도전</h4><ul>
               <li><b>다목적 그리퍼 설계:</b> 1kg 강체와 연성 스펀지의 상반된 파지력 요구를 단일 그리퍼로 충족</li>
               <li><b>센서리스 힘 제어:</b> 외부 촉각센서 없이 모터 부하 피드백만으로 접촉 감지 및 파지력 제어</li>
@@ -378,8 +382,8 @@ video.fit{object-fit:contain}
             <div><h4 class="sec">결과</h4><ul>
               <li><b>적응형 파지 성공:</b> 대상체 제약 없는 파지 성공</li>
               <li><b>경제성 확보:</b> 최소한의 결합부품과 모터 피드백만을 활용한 제어로 BOM $150 미만으로 제작비 절감</li></ul></div>
-            <p>6축 로봇 엔드이펙터용 랙-피니언 그리퍼를 설계했습니다.</p>
-            <p>XC430 모터를 위치 제어 모드로 사용하면서 부하(Present Load)와 속도를 제어 루프마다 읽고, 부하가 80%를 초과하거나 정지에 가까운 상태에서 10.1% 이상인 상태가 2회 연속되면 접촉으로 판단해 목표 위치를 현재 위치로 고정합니다.</p>
+            <p class="span">6축 로봇 엔드이펙터용 랙-피니언 그리퍼를 설계했습니다.</p>
+            <p class="span">XC430 모터를 위치 제어 모드로 사용하면서 부하(Present Load)와 속도를 제어 루프마다 읽고, 부하가 80%를 초과하거나 정지에 가까운 상태에서 10.1% 이상인 상태가 2회 연속되면 접촉으로 판단해 목표 위치를 현재 위치로 고정합니다.</p>
           </div>
         </div>
       </div>
@@ -417,7 +421,7 @@ video.fit{object-fit:contain}
     <!-- MOBILE -->
     <section class="view" id="v-mobile" data-view="mobile" hidden aria-labelledby="m-t">
       <div><div class="cat">2025 경남 글로벌 혁신 페스타 자율로봇 경진대회 · 최우수상 2개 분야</div><h2 class="ttl" id="m-t">Mobile Robot</h2></div>
-      <div class="block">
+      <div class="block stack">
         <div class="car" aria-roledescription="carousel" aria-label="무한궤도 로봇 영상">
           <figure data-cap="배틀럼블 경기: 카메라 블록 탐색·그리퍼 파지 무한궤도 로봇"><video src="media/gn_battle.mp4" poster="media/gn_battle.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="배틀럼블 경기장"><img src="media/c_battle.jpg" alt="배틀럼블 경기장" loading="lazy"></figure>
@@ -425,8 +429,8 @@ video.fit{object-fit:contain}
         </div>
         <div class="txt">
           <h3 class="btitle">비전 기반 블록 탐색·파지 무한궤도 로봇</h3>
-          <div class="card">
-            <p><b>역할:</b> 시스템 통합·제어 (Subteam Member)</p>
+          <div class="card c3">
+            <p class="span"><b>역할:</b> 시스템 통합·제어 (Subteam Member)</p>
             <div><h4 class="sec">도전</h4><ul>
               <li><b>펌웨어 수정:</b> 터틀봇 ROS 2 패키지와 충돌 없이 연동되도록 OpenCR 펌웨어를 수정하여 추가 다이나믹셀 제어</li>
               <li><b>비선형 시스템 상태 추정:</b> 무한궤도 로봇 특유의 슬립과 마찰 불균형으로 인해 발생하는 비선형적 주행 오차 해결</li></ul></div>
@@ -436,9 +440,9 @@ video.fit{object-fit:contain}
             <div><h4 class="sec">결과</h4><ul>
               <li><b>주행 직진성 확보:</b> 회전 편향 실시간 보정을 통해 나선형 궤적 꼬임 현상 제거</li>
               <li><b>안정적 파지:</b> 모든 임무에서 안정적으로 작동하는 그리퍼 시스템 및 알고리즘 개발</li></ul></div>
-            <p>TurtleBot3 기반 로봇의 OpenCR 펌웨어(Embedded C)와 ROS 2 노드를 수정했습니다.</p>
-            <p>차동구동에서 사용하지 않는 /cmd_vel의 linear.y에 다이나믹셀 그리퍼를 등록해 주행과 그리퍼를 한 메시지로 제어하고, 지터 필터로 토픽 충돌과 모터 손상을 방지했습니다.</p>
-            <p>휠 오도메트리와 IMU는 EKF로 융합해 슬립 상황의 위치 추정을 보완했습니다.</p>
+            <p class="span">TurtleBot3 기반 로봇의 OpenCR 펌웨어(Embedded C)와 ROS 2 노드를 수정했습니다.</p>
+            <p class="span">차동구동에서 사용하지 않는 /cmd_vel의 linear.y에 다이나믹셀 그리퍼를 등록해 주행과 그리퍼를 한 메시지로 제어하고, 지터 필터로 토픽 충돌과 모터 손상을 방지했습니다.</p>
+            <p class="span">휠 오도메트리와 IMU는 EKF로 융합해 슬립 상황의 위치 추정을 보완했습니다.</p>
           </div>
         </div>
       </div>
