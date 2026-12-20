@@ -158,7 +158,8 @@ video.fit{object-fit:contain}
 .block.rev .car{order:2}
 .block.solo{grid-template-columns:minmax(0,1fr)}
 @media (max-width:820px){.block{grid-template-columns:1fr}.block.rev .car{order:0}}
-.txt{display:grid;gap:14px;min-width:0}
+.txt{display:flex;flex-direction:column;gap:14px;min-width:0;align-self:stretch}
+.txt > .card:last-child{flex:1 0 auto}
 .btitle{background:var(--band);padding:22px 20px;text-align:center;font-size:22px;font-weight:700;color:var(--navy)}
 .card{background:var(--band);padding:22px 24px;display:grid;gap:14px;font-size:16px}
 .card b{color:var(--navy)}
@@ -191,7 +192,7 @@ video.fit{object-fit:contain}
 .card.cols .span{grid-column:1/-1;display:grid;gap:14px}
 @media (max-width:720px){.card.cols{grid-template-columns:minmax(0,1fr)}}
 .block.wide .car{order:0}
-.block.wide .txt{max-width:820px}
+.block.wide .txt{max-width:none}
 .car .ccap{font-size:14px;color:var(--ink);padding:10px 14px 0;min-height:2.6em}
 .car .arrow{z-index:2}
 .car .tools{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px}
@@ -223,9 +224,9 @@ video.fit{object-fit:contain}
         <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <ul id="eng-list" hidden>
         <li><a href="#humanoid" data-v="humanoid">Humanoid AI<small>정부과제 · 진행 중</small></a></li>
-        <li><a href="#driving" data-v="driving">Autonomous Driving<small>E2E 자율주행 · IRC 2026</small></a></li>
+        <li><a href="#driving" data-v="driving">Autonomous Driving<small>E2E 자율주행 · IROC 2026</small></a></li>
         <li><a href="#gripper" data-v="gripper">Robotic Gripper<small>2025 Physical AI 로봇 그리퍼 챌린지 은상</small></a></li>
-        <li><a href="#mobile" data-v="mobile">Mobile Robot<small>2025 국립창원대 자율로봇경진대회 최우수상</small></a></li>
+        <li><a href="#mobile" data-v="mobile">Mobile Robot<small>2025 경남 글로벌 혁신 페스타 자율로봇 경진대회 최우수상</small></a></li>
       </ul>
     </div>
     <a href="#cv" data-v="cv">CV</a>
@@ -249,9 +250,9 @@ video.fit{object-fit:contain}
       <div class="sect-h">Engineering</div>
       <div class="tiles">
         <a class="tile" href="#humanoid" data-v="humanoid"><span class="ph" aria-hidden="true"><strong>Humanoid AI</strong><em>진행 중</em></span><div><b>Humanoid AI</b><span>sim-to-real, 협업 안전</span></div></a>
-        <a class="tile" href="#driving" data-v="driving"><img src="media/prac_lane3.jpg" alt="" loading="lazy"><div><b>Autonomous Driving</b><span>E2E 자율주행 · IRC 2026</span></div></a>
+        <a class="tile" href="#driving" data-v="driving"><img src="media/prac_lane3.jpg" alt="" loading="lazy"><div><b>Autonomous Driving</b><span>E2E 자율주행 · IROC 2026</span></div></a>
         <a class="tile" href="#gripper" data-v="gripper"><img src="media/grc_task2.jpg" alt="" loading="lazy"><div><b>Robotic Gripper</b><span>2025 Physical AI 로봇 그리퍼 챌린지 은상</span></div></a>
-        <a class="tile" href="#mobile" data-v="mobile"><img src="media/gn_battle.jpg" alt="" loading="lazy"><div><b>Mobile Robot</b><span>국립창원대 자율로봇경진대회 최우수상 2관왕</span></div></a>
+        <a class="tile" href="#mobile" data-v="mobile"><img src="media/gn_battle.jpg" alt="" loading="lazy"><div><b>Mobile Robot</b><span>경남 글로벌 혁신 페스타 자율로봇 경진대회 최우수상 2관왕</span></div></a>
       </div>
     </section>
 
@@ -272,7 +273,7 @@ video.fit{object-fit:contain}
 
     <!-- DRIVING -->
     <section class="view" id="v-driving" data-view="driving" hidden aria-labelledby="d-t">
-      <div><div class="cat">2026 IRC 국제로봇올림피아드 AI 자율주행 · 2026.08–11</div><h2 class="ttl" id="d-t">Autonomous Driving</h2>
+      <div><div class="cat">2026 IROC 국제로봇올림피아드 AI 자율주행 · 2026.08–11</div><h2 class="ttl" id="d-t">Autonomous Driving</h2>
       <p class="hook">같은 장애물 앞에서도 코스에 따라 멈추거나 피하도록, 코스마다 직접 운전해 데이터를 쌓았습니다.</p></div>
 
       <div class="block stack">
@@ -393,7 +394,7 @@ video.fit{object-fit:contain}
 
     <!-- MOBILE -->
     <section class="view" id="v-mobile" data-view="mobile" hidden aria-labelledby="m-t">
-      <div><div class="cat">제28회 2025 국립창원대학교 전국 대학생 자율로봇경진대회 · 최우수상 2개 부문</div><h2 class="ttl" id="m-t">Mobile Robot</h2></div>
+      <div><div class="cat">2025 경남 글로벌 혁신 페스타 자율로봇 경진대회 · 최우수상 2개 분야</div><h2 class="ttl" id="m-t">Mobile Robot</h2></div>
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="무한궤도 로봇 영상">
           <figure data-cap="배틀럼블 경기: 카메라로 블록을 찾아 그리퍼로 집는 무한궤도 로봇"><video src="media/gn_battle.mp4" poster="media/gn_battle.jpg" muted loop playsinline preload="metadata"></video></figure>
@@ -407,7 +408,7 @@ video.fit{object-fit:contain}
               <li>무한궤도가 미끄러져 바퀴 회전만으로는 위치가 틀어짐</li>
               <li>차동구동용 주행 명령(/cmd_vel)에는 그리퍼를 움직일 자리가 없음</li></ul></div>
             <p><b>역할:</b> 시스템 통합·제어 (Subteam Member)</p>
-            <p><b>결과:</b> 임무수행·배틀럼블 부문 최우수상(경상남도지사상) · OpenCR 50 Hz 모터 루프 위에서 주행·그리퍼 통합</p>
+            <p><b>결과:</b> 임무수행로봇·배틀럼블 분야 최우수상(경상남도지사상) · OpenCR 50 Hz 모터 루프 위에서 주행·그리퍼 통합</p>
             <p>TurtleBot3 기반 로봇의 OpenCR 펌웨어(Embedded C)와 ROS 2 노드를 수정했습니다. 차동구동이라 쓰이지 않던 /cmd_vel의 linear.y에 다이나믹셀 그리퍼를 등록해 주행과 그리퍼를 한 메시지로 제어하고, 지터 필터로 토픽 충돌과 모터 손상을 막았습니다. 휠 오도메트리와 IMU는 EKF로 융합해 슬립 속 위치 추정을 보완했습니다.</p>
             <p class="skills"><b>Skills:</b> OpenCR 펌웨어(Embedded C), ROS 2 노드 수정, Nav2 통합, EKF 센서 퓨전, Dynamixel 그리퍼 연동</p>
           </div>
