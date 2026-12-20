@@ -287,7 +287,7 @@ video.fit{object-fit:contain}
       <div class="block stack">
         <div class="car" aria-roledescription="carousel" aria-label="대회장 연습 주행 영상">
           <figure data-cap="연습 주행 · 로터리: 접근 → 진입 → 섬 회전 → 출구"><video src="media/prac_rotary.mp4" poster="media/prac_rotary.jpg" muted loop playsinline preload="metadata"></video></figure>
-          <figure data-cap="연습 주행 · 장애물 앞 정지 → 치우면 재출발"><video src="media/prac_stop.mp4" poster="media/prac_stop.jpg" muted loop playsinline preload="metadata"></video></figure>
+          <figure data-cap="연습 주행 · 장애물 앞 정지 → 제거 후 재출발"><video src="media/prac_stop.mp4" poster="media/prac_stop.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="연습 주행 · 3차선 장애물 회피"><video src="media/prac_lane3.mp4" poster="media/prac_lane3.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="연습 주행 · 종이컵 S자 통로"><video src="media/prac_sline.mp4" poster="media/prac_sline.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="연습 주행 · 우회전 → 직진 → 후진 주차 (주차는 규칙 기반)"><video src="media/prac_parking.mp4" poster="media/prac_parking.jpg" muted loop playsinline preload="metadata"></video></figure>
@@ -315,14 +315,14 @@ video.fit{object-fit:contain}
             <div><h4 class="sec">결과</h4><ul>
               <li><b>실차 검증:</b> 대회장 연습에서 전 구간 연속 주행</li>
               <li><b>처리 속도:</b> 차선 인식 101.5 → 70.0 ms, 화면 전송을 뺀 한 프레임 122 → 92 ms, 초당 8.2 → 10.9 프레임</li>
-              <li><b>멈춤 위험 감소:</b> 주행 중 잘못된 멈춤 출력 34% → 6%. 대가로 정지 구간 정지율 99.4% → 71.7%, 하락은 모두 S자 코스에서 나왔고 일반 코스 정지는 99% 유지</li></ul></div>
+              <li><b>멈춤 위험 감소:</b> 주행 중 잘못된 멈춤 출력 34% → 6%. 대가로 정지 구간 정지율 99.4% → 71.7%, 하락 전부 S자 코스, 일반 코스 정지 99% 유지</li></ul></div>
           </div>
         </div>
       </div>
 
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="데이터 수집 영상">
-          <figure data-cap="수집 · 3차선: 벽·판 배치를 바꿔 반복 운전"><video src="media/col_lane3.mp4" poster="media/col_lane3.jpg" muted loop playsinline preload="metadata"></video></figure>
+          <figure data-cap="수집 · 3차선: 벽·판 배치 변경 후 반복 주행"><video src="media/col_lane3.mp4" poster="media/col_lane3.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="수집 · 로터리: 1.4 m 장애물 정지·출발 (2배속)"><video src="media/col_rotary.mp4" poster="media/col_rotary.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="수집 · 일반 코스 (2배속)"><video src="media/col_normal.mp4" poster="media/col_normal.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="수집 · 일반 코스 차선 끊긴 구간 (2배속)"><video src="media/col_hole.mp4" poster="media/col_hole.jpg" muted loop playsinline preload="metadata"></video></figure>
@@ -354,21 +354,21 @@ video.fit{object-fit:contain}
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="처리 시간 로그와 전처리 코드">
           <figure data-cap="수정 전: 차선 인식(seg) 101.5 ms · 한 프레임 122 ms (web 제외, 로그 텍스트 재구성)"><img class="fit" src="media/log_fps_1027.png" alt="10월 27일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
-          <figure data-cap="수정 후: 차선 인식(seg) 70.0 ms · 한 프레임 92 ms · 나머지 단계 그대로"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
+          <figure data-cap="수정 후: 차선 인식(seg) 70.0 ms · 한 프레임 92 ms · 나머지 단계 유지"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">처리 속도: 실행 로그로 병목을 찾아 전처리만 GPU로</h3>
           <div class="card">
             <div><h4 class="sec">도전</h4><ul>
-              <li>정지선이 5프레임 중 3프레임에서 보여야 다음 코스 모델로 넘어가므로, 초당 처리 프레임이 적으면 전환이 늦어짐</li>
-              <li>보드 전원 모드를 MAXN SUPER로 올리면 보드가 꺼져, 하드웨어 성능은 더 올릴 수 없음</li></ul></div>
+              <li>정지선이 5프레임 중 3프레임에서 보여야 다음 코스 모델로 넘어가므로, 초당 처리 프레임 감소 시 전환 지연</li>
+              <li>MAXN SUPER 전원 모드에서 보드 셧다운 → 하드웨어 성능 상향 불가</li></ul></div>
             <div><h4 class="sec">해결</h4><ul>
-              <li>실행 로그의 단계별 처리 시간으로 병목을 찾음: 차선 인식이 한 프레임 122 ms 중 101 ms(83%)</li>
-              <li>lane_seg.py를 확인: 신경망은 이미 GPU에서 돌지만, 그 직전의 이미지 정규화는 CPU가 이미지 전체를 4번 다시 계산</li>
-              <li>정규화만 GPU로 옮김: 원본 이미지를 그대로 GPU에 보내고 변환은 GPU에서 수행</li></ul></div>
+              <li>실행 로그의 단계별 처리 시간으로 병목 특정: 차선 인식이 한 프레임 122 ms 중 101 ms(83%)</li>
+              <li>lane_seg.py 확인: 신경망 추론은 GPU, 직전 정규화는 CPU에서 이미지 전체를 4회 반복 계산</li>
+              <li>정규화 GPU 이전: 원본 이미지를 GPU로 전송 후 GPU에서 변환</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
               <li>차선 인식 101.5 → 70.0 ms(31% 단축), 화면 전송을 뺀 한 프레임 122 → 92 ms, 초당 8.2 → 10.9 프레임</li>
-              <li>나머지 단계의 합은 20.9 → 21.7 ms로 그대로여서, 다른 단계로 부담이 넘어가지 않음</li></ul></div>
+              <li>나머지 단계 합 20.9 → 21.7 ms 유지, 다른 단계로의 부하 전가 없음</li></ul></div>
           </div>
         </div>
       </div>
@@ -376,7 +376,7 @@ video.fit{object-fit:contain}
       <div class="block wide">
         <div class="car" data-full aria-roledescription="carousel" aria-label="3차선·로터리 수집 경로">
           <figure data-cap="3차선 회피 규칙: 첫 장애물 오른쪽, 둘째 줄 ① 작은 좌회전 ② 직진 ③ 큰 좌회전"><img class="fit" src="media/dc_lane3.png" alt="3차선 수집 랩의 경로: 우회전 뒤 작은 좌회전, 직진, 큰 좌회전" loading="lazy"></figure>
-          <figure data-cap="로터리 수집 방식: A 오른쪽 선 따라 돌기 ↔ B 장애물 보고 늦게 크게 꺾기"><img class="fit" src="media/dc_rotary.png" alt="로터리 우회전 수집 방식 A와 B의 경로" loading="lazy"></figure>
+          <figure data-cap="로터리 수집 방식: A 오른쪽 선 추종 회전 ↔ B 장애물 기준 늦은 시점의 큰 조향"><img class="fit" src="media/dc_rotary.png" alt="로터리 우회전 수집 방식 A와 B의 경로" loading="lazy"></figure>
         </div>
       </div>
 
@@ -405,12 +405,12 @@ video.fit{object-fit:contain}
             <div><h4 class="sec">도전</h4><p>외부 촉각 센서 없이 모터 부하 피드백만으로, 1kg 강체와 연성 스펀지를 같은 제어 로직으로 집는 6축 로봇 엔드이펙터용 그리퍼</p></div>
             <div><h4 class="sec">해결</h4><ul>
               <li><b>부하 기반 제어:</b> 접촉 시 목표 위치를 접촉 지점에 고정해 물체 변형 방지</li>
-              <li><b>레지스터 직접 읽기:</b> 라이브러리의 전류 값이 XC430 모터에서 항상 0이라, 모터 내부 메모리의 부하값을 직접 읽음</li>
-              <li><b>기구 설계:</b> 랙에 힘이 몰리는 곳을 FEA로 찾아 보강 후 제작</li>
-              <li><b>부하 신호 신뢰성 확보:</b> 멈춘 상태가 제어 주기 2번 연속일 때만 접촉으로 판정해 백래시 튐 배제</li></ul></div>
+              <li><b>레지스터 직접 읽기:</b> XC430에서 라이브러리 전류값이 항상 0 → 모터 레지스터의 부하값 직접 조회</li>
+              <li><b>기구 설계:</b> FEA로 랙 응력 집중부 확인 후 보강</li>
+              <li><b>부하 신호 신뢰성 확보:</b> 제어 주기 2회 연속 정지 시에만 접촉 판정, 백래시로 인한 순간 부하 피크 오판정 배제</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
               <li><b>적응형 파지 성공:</b> 대회 TASK 1~3 전 과제 물체와 시험용 1kg 원통형 캔·스펀지 파지</li>
-              <li><b>경제성 확보:</b> 구매 부품은 모터·아두이노·다이나믹셀 쉴드뿐, 구조물은 3D 프린팅으로 BOM $150 미만</li></ul></div>
+              <li><b>경제성 확보:</b> 구매 부품은 모터·아두이노·다이나믹셀 쉴드 3종, 구조물은 3D 프린팅, BOM $150 미만</li></ul></div>
           </div>
         </div>
       </div>
@@ -436,26 +436,26 @@ video.fit{object-fit:contain}
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="그리퍼 시리얼 로그">
           <figure data-cap="1/21 문제 ①: 전류 C가 항상 0 · P 위치, C 전류, V 속도"><img class="fit" src="media/gr_log_0121.png" alt="1월 21일 PuTTY 로그: 위치·전류·속도 값, 전류 C가 계속 0" loading="lazy"></figure>
-          <figure data-cap="1/23 빈 손 닫기 → EMPTY 판정 후 열림 · P 위치, V 속도, R 부하"><img class="fit" src="media/gr_log_0123.png" alt="1월 23일 PuTTY 로그: 닫기 명령 후 Target Reached (EMPTY), safeOpen 호출" loading="lazy"></figure>
-          <figure data-cap="1/24 수정 전 ②: 멈춘 뒤(V 0)에도 부하 83 → 99%, 계속 조임 · P 위치, V 속도, R 부하"><img class="fit" src="media/gr_log_0124a.png" alt="1월 24일 12시 41분 PuTTY 로그: 정지 후 부하 826에서 989까지 상승" loading="lazy"></figure>
+          <figure data-cap="1/23 빈 상태 닫힘 → EMPTY 판정 후 개방 · P 위치, V 속도, R 부하"><img class="fit" src="media/gr_log_0123.png" alt="1월 23일 PuTTY 로그: 닫기 명령 후 Target Reached (EMPTY), safeOpen 호출" loading="lazy"></figure>
+          <figure data-cap="1/24 수정 전 ②: 정지 후(V 0)에도 부하 83 → 99% 상승, 지속 가압 · P 위치, V 속도, R 부하"><img class="fit" src="media/gr_log_0124a.png" alt="1월 24일 12시 41분 PuTTY 로그: 정지 후 부하 826에서 989까지 상승" loading="lazy"></figure>
           <figure data-cap="1/24 수정 후: 3회 모두 부하 83%에서 정지 · P 위치, V 속도, R 부하"><img class="fit" src="media/gr_log_0124b.png" alt="1월 24일 12시 46분 PuTTY 로그: 부하 838, 831, 827에서 정지" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">부하 감지 디버깅: 시리얼 로그로 찾은 두 문제</h3>
           <div class="card">
-            <p>XC430 모터에는 전류를 재는 항목이 없어 모터 제어 라이브러리의 전류 읽기 함수(C)가 항상 0을 돌려줬고, 모터 부하값을 직접 읽기로 바꿨습니다.</p>
-            <p>부하가 읽힌 뒤에도 물체에 닿아 멈춘 상태(V 0)에서 부하가 83 → 99%로 계속 올라 집게가 계속 조였고, 판정 조건을 고쳐 같은 동작 3회 모두 부하 83% 근처에서 멈추게 했습니다.</p>
+            <p>XC430 모터에는 전류를 재는 항목이 없어 모터 제어 라이브러리의 전류 읽기 함수(C)가 항상 0을 반환해, 모터 부하값을 직접 읽기로 바꿨습니다.</p>
+            <p>부하가 읽힌 뒤에도 물체에 닿아 멈춘 상태(V 0)에서 부하가 83 → 99%로 계속 상승해 파지력이 계속 증가했고, 판정 조건을 고쳐 같은 동작 3회 모두 부하 83% 근처에서 멈추게 했습니다.</p>
           </div>
           <div class="card">
             <div><h4 class="sec">도전</h4><p>외부 센서 없이 모터가 보내는 값만으로 접촉 판단</p></div>
-            <div><h4 class="sec">결과</h4><p>접촉 뒤 계속 조이던 문제 수정, 3회 모두 부하 83% 근처에서 정지</p></div>
+            <div><h4 class="sec">결과</h4><p>접촉 후 지속 가압 문제 수정, 3회 모두 부하 83% 근처에서 정지</p></div>
           </div>
         </div>
       </div>
       <div class="block">
         <div class="car r43" aria-roledescription="carousel" aria-label="그리퍼 테스트 영상">
           <figure data-cap="테스트 · 1kg 캔 들기"><video src="media/gr_1kg.mp4" poster="media/gr_1kg.jpg" muted loop playsinline preload="metadata"></video></figure>
-          <figure data-cap="테스트 · 스펀지 집기"><video src="media/gr_sponge.mp4" poster="media/gr_sponge.jpg" muted loop playsinline preload="metadata"></video></figure>
+          <figure data-cap="테스트 · 스펀지 파지"><video src="media/gr_sponge.mp4" poster="media/gr_sponge.jpg" muted loop playsinline preload="metadata"></video></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">테스트: 단일 제어 로직의 강체·연성체 파지</h3>
@@ -491,8 +491,8 @@ video.fit{object-fit:contain}
             <div><h4 class="sec">도전</h4><p>오픈 하드웨어 TurtleBot3를 블록 탐색·파지용 무한궤도 로봇으로 확장하며, 기존 ROS 2 패키지와 충돌 없이 OpenCR 펌웨어에 그리퍼 제어 추가</p></div>
             <div><h4 class="sec">해결</h4><ul>
               <li><b>기구 확장:</b> 대회 규격(지름·높이 400 mm 원기둥) 안에서 3층 구조로 확장, 층간 스페이서 35·45 mm는 Jetson AGX Xavier 수납 높이에 맞춤</li>
-              <li><b>속도 채널의 위치 명령화:</b> 주행 명령에서 안 쓰는 linear.y를 그리퍼 목표 각도로 저장해 매 주기 재전송, 0 명령은 무시해 다른 노드가 보내는 기본값 0과의 충돌 차단</li>
-              <li><b>센서 퓨전 최적화:</b> EKF(30 Hz) 입력에서 가속도 제외, IMU 방향은 켜진 순간을 0°로</li></ul></div>
+              <li><b>속도 채널의 위치 명령화:</b> 주행 명령의 미사용 linear.y를 그리퍼 목표 각도로 저장해 매 주기 재전송, 0 명령은 무시해 다른 노드가 보내는 기본값 0과의 충돌 차단</li>
+              <li><b>센서 퓨전 최적화:</b> EKF(30 Hz) 입력에서 가속도 제외, IMU 방향 기준을 전원 인가 시점 0°로 설정</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
               <li><b>주행 직진성 확보:</b> 직진·회전 오차를 함께 맞춘 휠 간격(0.160 → 0.185 m)</li>
               <li><b>파지:</b> 대회 임무 수행에 그리퍼 사용</li></ul></div>
