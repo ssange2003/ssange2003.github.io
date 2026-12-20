@@ -229,10 +229,10 @@ video.fit{object-fit:contain}
       <button type="button" aria-expanded="false" aria-controls="eng-list">Engineering
         <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <ul id="eng-list" hidden>
-        <li><a href="#humanoid" data-v="humanoid">Humanoid AI<small>정부과제 · 진행 중</small></a></li>
         <li><a href="#driving" data-v="driving">Autonomous Driving<small>E2E 자율주행 · IROC 2026</small></a></li>
         <li><a href="#gripper" data-v="gripper">Robotic Gripper<small>2025 Physical AI 로봇 그리퍼 챌린지 은상</small></a></li>
         <li><a href="#mobile" data-v="mobile">Mobile Robot<small>2025 경남 글로벌 혁신 페스타 자율로봇 경진대회 최우수상</small></a></li>
+        <li><a href="#humanoid" data-v="humanoid">Humanoid AI<small>정부과제 · 진행 중</small></a></li>
       </ul>
     </div>
     <a href="#cv" data-v="cv">CV</a>
@@ -255,10 +255,10 @@ video.fit{object-fit:contain}
       </div>
       <div class="sect-h">Engineering</div>
       <div class="tiles">
-        <a class="tile" href="#humanoid" data-v="humanoid"><span class="ph" aria-hidden="true"><strong>Humanoid AI</strong><em>진행 중</em></span><div><b>Humanoid AI</b><span>sim-to-real, 협업 안전</span></div></a>
-        <a class="tile" href="#driving" data-v="driving"><img src="media/prac_lane3.jpg" alt="" loading="lazy"><div><b>Autonomous Driving</b><span>E2E 자율주행 · IROC 2026</span></div></a>
+        <a class="tile" href="#driving" data-v="driving"><img src="media/prac_lane3.jpg" alt="" loading="lazy"><div><b>Autonomous Driving</b><span>E2E 자율주행 · 멈춤 출력 34% → 6%</span></div></a>
         <a class="tile" href="#gripper" data-v="gripper"><img src="media/grc_task2.jpg" alt="" loading="lazy"><div><b>Robotic Gripper</b><span>2025 Physical AI 로봇 그리퍼 챌린지 은상</span></div></a>
         <a class="tile" href="#mobile" data-v="mobile"><img src="media/gn_battle.jpg" alt="" loading="lazy"><div><b>Mobile Robot</b><span>경남 글로벌 혁신 페스타 자율로봇 경진대회 최우수상 2관왕</span></div></a>
+        <a class="tile" href="#humanoid" data-v="humanoid"><span class="ph" aria-hidden="true"><strong>Humanoid AI</strong><em>진행 중</em></span><div><b>Humanoid AI</b><span>sim-to-real, 협업 안전</span></div></a>
       </div>
     </section>
 
@@ -298,11 +298,7 @@ video.fit{object-fit:contain}
           <div class="card">
             <div><h4 class="sec">역할</h4><p>데이터 수집·처리·학습 단독 수행, 센서 퓨전 (Subteam Member)</p></div>
             <p class="span">공개된 E2E 플래너 오픈소스(ADS-Skynet/e2e-planner)를 엔코더 없는 JetRacer에 맞게 확장하고, 카메라 차선 특징에 2D LiDAR 5섹터 입력을 추가했고, 모델은 이 입력으로 조향과 스로틀을 함께 출력합니다.</p>
-            <p class="span">차선 인식은 흰 차선으로 사전학습된 오픈소스 BiSeNet을 재학습하지 않고 그대로 쓰되, 입력 앞에 HSV 전처리를 두어 대회장의 노란 차선을 흰색으로 바꿔 넣었습니다. 새 라벨 없이 학습 때와 같은 형태의 차선 격자를 얻기 위해서였고, 객체 인식(YOLO)에는 원본 영상을 그대로 넣었습니다.</p>
-            <p class="span">같은 게인으로는 어떤 구간에서는 너무 빠르고 어떤 구간에서는 차가 움직이지 않았고, 잘 달리던 모델에 다음 날 수집한 데이터를 추가하자 정지하지 않던 구간에서 멈추는 것을 발견했습니다. 실제 명령은 "모델 출력 × 게인"인데, 엔코더가 없어 모터 예열과 배터리 전압에 따라 같은 속도에도 날마다 다른 스로틀이 기록되어 모델 출력 자체가 흔들린다고 판단했습니다.</p>
-            <p class="span">그래서 주행 시작·끝과 잠깐 서 있는 순간의 0이 정지 정답이 되지 않도록 0이 약 2초 이상 이어진 구간만 정지로 남기고, 주행 스로틀은 멈추지 않는 최소 대역으로 통일한 뒤, 구간마다 모델과 게인을 따로 두어 저속이 유리한 구간에서는 의도적으로 느리게 달리게 했습니다. 휠 엔코더나 IMU를 다는 방법도 검토했지만, 모델이 직전 조향을 가장 크게 참조하고 있었고 실제로 IMU를 넣은 모델도 방향을 ±36° 바꿔 넣어도 꺾는 방향이 바뀌지 않아, 센서보다 정답 라벨을 먼저 고쳤습니다.</p>
-            <p class="span">로터리 데이터에서 다음 조향 정답의 99.4%가 직전 조향과 같아, 크게 돌아 차선이 시야에서 빠지면 모델이 직전 조향을 그대로 따라 하는 것을 발견했습니다. 그래서 드롭아웃·지연·결정 유지 후처리도 비교했지만 반대로 꺾거나 불필요하게 꺾는 비율이 함께 늘어, 학습 때만 직전 조향 입력에 노이즈(σ 0.5)를 섞어 센서를 읽도록 했습니다(아래 오프라인 평가).</p>
-            <p class="span">정지선이 5프레임 중 3프레임에서 보여야 다음 코스 모델로 넘어가 처리 속도가 느리면 전환이 늦어졌고, 보드 전원 모드를 올리면 보드가 꺼져 하드웨어로는 속도를 올릴 수 없었습니다. 실행 로그에서 차선 인식이 한 프레임 122 ms 중 101 ms(83%)를 차지했고, 신경망은 이미 GPU에서 돌지만 직전 정규화를 CPU가 이미지 전체에 4회 반복하고 있어 이 정규화만 GPU로 옮겼습니다(아래 처리 속도).</p>
+            <p class="span">엔코더가 없어 모터 예열과 배터리 전압에 따라 같은 속도에도 날마다 다른 스로틀이 기록됐고, 다음 조향이 직전 조향과 거의 같은 데이터에서 모델은 직전 조향을 따라 하는 경향을 보였습니다. 두 문제 모두 센서를 더하기보다 정답 라벨과 평가 방식을 고쳐 풀었습니다.</p>
           </div>
           <div class="card c3">
             <div><h4 class="sec">도전</h4><p>엔코더 없는 저가형 JetRacer에서, 직접 운전해 모은 데이터를 가공·학습하여 코스마다 다른 주행 판단을 내리는 자율주행 구현</p></div>
@@ -310,11 +306,12 @@ video.fit{object-fit:contain}
               <li><b>정지 재정의:</b> 스로틀 0이 약 2초 이상 이어진 구간만 정지 정답으로 지정</li>
               <li><b>속도 역할 분리:</b> 주행 속도 정답을 최소 구동 대역으로 통일, 실제 속도는 구간별 게인으로 결정</li>
               <li><b>평가 교체:</b> 개루프 대신, 직전 조향을 모델 자신의 출력으로 채우는 부분 폐루프로 비교</li>
-              <li><b>차선 인식 재사용:</b> 사전학습 BiSeNet을 재학습하지 않고, HSV 색 필터로 노란 차선을 흰색으로 바꿔 입력</li></ul></div>
+              <li><b>차선 인식 재사용:</b> 사전학습 BiSeNet을 재학습하지 않고, HSV 색 필터로 노란 차선을 흰색으로 바꿔 입력 → 새 라벨 없이 같은 차선 격자 확보</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
               <li><b>실차 검증:</b> 대회장 연습에서 전 구간 연속 주행</li>
               <li><b>처리 속도:</b> 차선 인식 101.5 → 70.0 ms, 화면 전송을 뺀 한 프레임 122 → 92 ms, 초당 8.2 → 10.9 프레임</li>
-              <li><b>멈춤 위험 감소:</b> 주행 중 잘못된 멈춤 출력 34% → 6%. 대가로 정지 구간 정지율 99.4% → 71.7%, 하락 전부 S자 코스, 일반 코스 정지 99% 유지</li></ul></div>
+              <li><b>멈춤 위험 감소:</b> 주행 중 잘못된 멈춤 출력 34% → 6%. 대가로 정지 구간 정지율 99.4% → 71.7%, 하락 전부 S자 코스, 일반 코스 정지 99% 유지</li>
+              <li><b>평가 결과:</b> 개루프 1위 모델이 부분 폐루프에서는 항상 직진보다 나쁨(0.47 vs 0.28), 최종 모델 0.24</li></ul></div>
           </div>
         </div>
       </div>
@@ -332,7 +329,7 @@ video.fit{object-fit:contain}
           <h3 class="btitle">데이터 수집: 3차선·로터리 수집 방식</h3>
           <div class="card"><ul>
               <li><b>수집:</b> 게임패드 운전 + 웹 뷰어 녹화, 초당 약 9.3행</li>
-              <li><b>3차선:</b> 회피 규칙(첫 줄 오른쪽, 둘째 줄 ①②③) + 벽·기둥 배치 변경</li>
+              <li><b>3차선:</b> 회피 규칙 + 벽·기둥 배치 변경</li>
               <li><b>로터리:</b> 끊어 누른 세션 다수(조향 0 비율 46~70%) → 선 따라가기·정지 데이터 보강</li></ul>
           </div>
         </div>
@@ -345,7 +342,7 @@ video.fit{object-fit:contain}
         <div class="txt">
           <h3 class="btitle">데이터 가공: 속도 매핑</h3>
           <div class="card">
-            <p>코스·수집일마다 다른 주행 스로틀 라벨을 모터 구동 대역으로 압축하여 하나의 대역으로 통일. 주행 라벨 표준편차 0.108 → 0.0097.</p>
+            <p>같은 게인으로는 어떤 구간에서는 너무 빠르고 어떤 구간에서는 차가 움직이지 않았고, 잘 달리던 모델에 다음 날 데이터를 추가하자 정지하지 않던 구간에서 멈췄습니다. 그래서 0이 약 2초 이상 이어진 구간만 정지로 남기고, 주행 스로틀은 멈추지 않는 최소 대역으로 통일해 주행 라벨 표준편차를 0.108에서 0.0097로 줄였으며, 실제 속도는 구간별 게인으로 정했습니다. 휠 엔코더나 IMU도 검토했지만, IMU를 넣은 모델도 방향을 ±36° 바꿔 넣어도 꺾는 방향이 바뀌지 않아 센서보다 라벨을 먼저 고쳤습니다.</p>
           </div>
         </div>
       </div>
@@ -357,6 +354,9 @@ video.fit{object-fit:contain}
         </div>
         <div class="txt">
           <h3 class="btitle">처리 속도: 실행 로그로 병목을 찾아 전처리만 GPU로</h3>
+          <div class="card">
+            <p>정지선이 5프레임 중 3프레임에서 보여야 다음 코스 모델로 넘어가 처리 속도가 느리면 전환이 늦어졌고, 보드 전원 모드를 올리면 보드가 꺼져 하드웨어로는 속도를 올릴 수 없었습니다. 실행 로그에서 차선 인식이 한 프레임 122 ms 중 101 ms(83%)를 차지했고, 신경망은 이미 GPU에서 돌지만 직전 정규화를 CPU가 이미지 전체에 4회 반복하고 있어 이 정규화만 GPU로 옮겼습니다.</p>
+          </div>
         </div>
       </div>
 
@@ -368,7 +368,7 @@ video.fit{object-fit:contain}
         <div class="txt">
           <h3 class="btitle">오프라인 평가: 개루프 점수가 숨긴 직전 조향 베끼기</h3>
           <div class="card">
-            <p>다음 조향 정답의 98.5~99.5%가 직전 조향과 같아, 사람의 직전 조향을 넣고 채점하는 개루프에서는 직전 조향을 복사하기만 해도 오차가 0.03이었습니다. 그래서 학습에 쓰지 않은 주행 15개로, 센서는 녹화값 그대로 두고 직전 조향만 모델 자신의 출력으로 채우는 부분 폐루프 평가를 함께 했습니다.</p>
+            <p>다음 조향 정답의 98.5~99.5%가 직전 조향과 같아, 사람의 직전 조향을 넣고 채점하는 개루프에서는 직전 조향을 복사하기만 해도 오차가 0.03이었습니다. 드롭아웃·지연·결정 유지 후처리는 반대로 꺾거나 불필요하게 꺾는 비율을 함께 늘려 학습 때만 직전 조향 입력에 노이즈를 넣었고, 학습에 쓰지 않은 주행 15개로 센서는 녹화값 그대로 두고 직전 조향만 모델 자신의 출력으로 채우는 부분 폐루프 평가를 함께 했습니다.</p>
             <p>모델 1은 수집 기준 없이 모은 데이터로, 모델 2는 어떤 장면에 어떤 조향을 정답으로 쌓을지 기준을 정해 모델이 오해할 만한 오답을 수집 단계에서 배제한 데이터로 학습했고, 모델 3은 모델 2 데이터에 후처리(정답 롤링 평균·속도 정리·8배 증강)와 직전 조향 노이즈(σ 0.5, 20% 제거)까지 더해 학습했습니다. 개루프에서는 모델 2가 0.10으로 가장 좋았지만, 부분 폐루프에서는 0.47로 항상 직진(0.28)보다도 나빴습니다. 모델 3은 부분 폐루프 오차 0.24, 직진 중 잘못 꺾는 비율 63 → 30%, 회전 추종 61 → 86%로 가장 좋았습니다.</p>
           </div>
         </div>
@@ -398,12 +398,12 @@ video.fit{object-fit:contain}
           <div class="card c3">
             <div><h4 class="sec">도전</h4><p>외부 촉각 센서 없이 모터 부하 피드백만으로, 1kg 강체와 연성 스펀지를 같은 제어 로직으로 집는 6축 로봇 엔드이펙터용 그리퍼</p></div>
             <div><h4 class="sec">해결</h4><ul>
-              <li><b>부하 기반 제어:</b> 접촉 시 목표 위치를 접촉 지점에 고정해 물체 변형 방지</li>
+              <li><b>부하 기반 제어:</b> 접촉 시 목표 위치를 접촉 지점에 고정해 추가 가압 차단</li>
               <li><b>레지스터 직접 읽기:</b> XC430에서 라이브러리 전류값이 항상 0 → 모터 레지스터의 부하값 직접 조회</li>
               <li><b>기구 설계:</b> FEA로 랙 응력 집중부 확인 후 보강</li>
-              <li><b>부하 신호 신뢰성 확보:</b> 제어 주기 2회 연속 정지 시에만 접촉 판정, 백래시로 인한 순간 부하 피크 오판정 배제</li></ul></div>
+              <li><b>부하 신호 신뢰성 확보:</b> 백래시로 인한 순간 부하 피크 오판정 배제</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
-              <li><b>적응형 파지 성공:</b> 대회 TASK 1~3 전 과제 물체와 시험용 1kg 원통형 캔·스펀지 파지</li>
+              <li><b>적응형 파지:</b> 외부 센서 없이 대회 TASK 1~3 전 과제 물체와 시험용 1kg 원통형 캔·스펀지 파지</li>
               <li><b>경제성 확보:</b> 구매 부품은 모터·아두이노·다이나믹셀 쉴드 3종, 구조물은 3D 프린팅, BOM $150 미만</li></ul></div>
           </div>
         </div>
@@ -454,7 +454,7 @@ video.fit{object-fit:contain}
         <div class="txt">
           <h3 class="btitle">테스트: 단일 제어 로직의 강체·연성체 파지</h3>
           <div class="card">
-            <p>대회 전, 접촉 시 목표 위치를 현재 위치로 고정하는 같은 제어 로직으로 1kg 원통형 캔(강체)과 스펀지(연성체)를 파지했습니다.</p>
+            <p>대회 전, 같은 제어 로직으로 1kg 원통형 캔(강체)과 스펀지(연성체)를 파지했습니다.</p>
           </div>
         </div>
       </div>
@@ -484,11 +484,10 @@ video.fit{object-fit:contain}
             <div><h4 class="sec">도전</h4><p>오픈 하드웨어 TurtleBot3를 블록 탐색·파지용 무한궤도 로봇으로 확장하며, 기존 ROS 2 패키지와 충돌 없이 OpenCR 펌웨어에 그리퍼 제어 추가</p></div>
             <div><h4 class="sec">해결</h4><ul>
               <li><b>기구 확장:</b> 대회 규격(지름·높이 400 mm 원기둥) 안에서 3층 구조로 확장, 층간 스페이서 35·45 mm는 Jetson AGX Xavier 수납 높이에 맞춤</li>
-              <li><b>속도 채널의 위치 명령화:</b> 주행 명령의 미사용 linear.y를 그리퍼 목표 각도로 저장해 매 주기 재전송, 0 명령은 무시해 다른 노드가 보내는 기본값 0과의 충돌 차단</li>
+              <li><b>속도 채널의 위치 명령화:</b> 미사용 linear.y로 그리퍼 위치 명령 전달, 기본값 0 무시</li>
               <li><b>센서 퓨전 최적화:</b> EKF(30 Hz) 입력에서 가속도 제외, IMU 방향 기준을 전원 인가 시점 0°로 설정</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
-              <li><b>주행 직진성 확보:</b> 직진·회전 오차를 함께 맞춘 휠 간격(0.160 → 0.185 m)</li>
-              <li><b>파지:</b> 대회 임무 수행에 그리퍼 사용</li></ul></div>
+              <li><b>주행 직진성 확보:</b> 직진·회전 오차를 함께 맞춘 휠 간격(0.160 → 0.185 m)</li></ul></div>
           </div>
         </div>
       </div>
