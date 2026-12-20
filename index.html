@@ -373,9 +373,22 @@ video.fit{object-fit:contain}
         </div>
       </div>
 
-      <div class="block wide">
-        <div class="car" data-full aria-roledescription="carousel" aria-label="개루프·부분 폐루프 비교">
-          <figure data-cap="개루프 채점: 노이즈 모델 오차 0.133 → 0.276 · 부분 폐루프 재생: 직전 출력 의존 R² 0.88 → 0.45"><img class="fit" src="media/e2e_openloop_vs_closed.png" alt="노이즈 없이·넣고 학습한 모델의 녹화 채점 MAE와 자기 과거 설명력 R² 비교" loading="lazy"></figure>
+      <div class="block">
+        <div class="car" aria-roledescription="carousel" aria-label="개루프·부분 폐루프 비교">
+          <figure data-cap="개루프 오차 0.133 → 0.276 ↔ 부분 폐루프 직전 출력 의존 R² 0.88 → 0.45"><img class="fit" src="media/e2e_openloop_vs_closed.png" alt="노이즈 없이·넣고 학습한 모델의 녹화 채점 MAE와 자기 과거 설명력 R² 비교" loading="lazy"></figure>
+        </div>
+        <div class="txt">
+          <h3 class="btitle">오프라인 평가: 개루프 점수가 숨긴 직전 조향 베끼기</h3>
+          <div class="card">
+            <div><h4 class="sec">도전</h4><ul>
+              <li>다음 조향 정답의 98.5~99.5%가 직전 조향과 동일 → 개루프에서는 직전 조향 복사만으로 높은 점수</li></ul></div>
+            <div><h4 class="sec">해결</h4><ul>
+              <li>학습 시에만 직전 조향 입력에 노이즈(σ 1.0) 추가</li>
+              <li>평가를 부분 폐루프로 교체: 센서는 녹화값, 직전 조향은 모델 자신의 출력</li></ul></div>
+            <div><h4 class="sec">결과</h4><ul>
+              <li>개루프 오차 0.133 → 0.276 악화 ↔ 직전 출력 의존 R² 0.88 → 0.45 감소</li>
+              <li>개루프 점수는 나빠 보여도 직전 조향 베끼기는 감소 → 개루프 점수만으로 모델 선택 불가</li></ul></div>
+          </div>
         </div>
       </div>
 
