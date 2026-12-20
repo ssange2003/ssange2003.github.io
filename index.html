@@ -314,7 +314,7 @@ video.fit{object-fit:contain}
               <li><b>차선 인식 재사용:</b> 사전학습 BiSeNet을 재학습하지 않고, HSV로 노란 차선을 흰색으로 바꿔 입력</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
               <li><b>실차 검증:</b> 대회장 연습에서 전 구간 연속 주행(영상 1건)</li>
-              <li><b>처리 속도:</b> 차선 인식 단계 101.5 → 70.0 ms, 뷰어를 뺀 한 프레임 122 → 92 ms (8.2 → 10.9 FPS, 실행 로그 2건)</li>
+              <li><b>처리 속도:</b> 차선 인식 101.5 → 70.0 ms, 화면 전송을 뺀 한 프레임 122 → 92 ms (초당 8.2 → 10.9 프레임, 실행 로그 2건)</li>
               <li><b>멈춤 위험 감소:</b> 주행 중 멈춤 출력 34% → 6% (seed 3개). 대가로 정지 구간 정지율 99.4% → 71.7%, 하락은 모두 S자 코스에서 나왔고 일반 코스 정지는 99% 유지</li></ul></div>
           </div>
         </div>
@@ -355,18 +355,26 @@ video.fit{object-fit:contain}
 
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="처리 시간 로그와 전처리 코드">
-          <figure data-cap="수정 전 로그 (10-27, 웹 뷰어 켬): 차선 인식 seg 101.5 ms, 뷰어 제외 한 프레임 122.4 ms (첫 프레임 제외 5프레임 평균, 터미널 출력을 이미지로 옮김)"><img class="fit" src="media/log_fps_1027.png" alt="10월 27일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
-          <figure data-cap="lane_seg.py 수정 전후: CPU NumPy 정규화(4번 배열 순회) → uint8 그대로 GPU로 보내 GPU에서 변환·정규화 (코드 원문, 줄 번호 표기)"><img class="fit" src="media/code_laneseg_gpu.png" alt="lane_seg.py 전처리 수정 전후 코드" loading="lazy"></figure>
-          <figure data-cap="수정 후 로그 (10-28, 웹 뷰어 끔): 차선 인식 seg 70.0 ms, 한 프레임 91.7 ms (첫 프레임 제외 9프레임 평균). 나머지 단계 합은 20.9 → 21.7 ms로 그대로"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
+          <figure data-cap="수정 전 로그 (10-27, 웹 뷰어 켬): 차선 인식(seg) 101.5 ms, 화면 전송(web)을 뺀 한 프레임 122.4 ms (첫 프레임 제외 5프레임 평균, 터미널 출력을 이미지로 옮김)"><img class="fit" src="media/log_fps_1027.png" alt="10월 27일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
+          <figure data-cap="lane_seg.py 수정 전후: 이미지 정규화를 CPU(NumPy)에서 GPU로 옮김, 원본 이미지를 그대로 GPU에 보내 변환 (코드 원문, 줄 번호 표기)"><img class="fit" src="media/code_laneseg_gpu.png" alt="lane_seg.py 전처리 수정 전후 코드" loading="lazy"></figure>
+          <figure data-cap="수정 후 로그 (10-28, 웹 뷰어 끔): 차선 인식(seg) 70.0 ms, 한 프레임 91.7 ms (첫 프레임 제외 9프레임 평균). 나머지 단계 합 20.9 → 21.7 ms로 그대로"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">처리 속도: 실행 로그로 병목을 찾아 전처리만 GPU로</h3>
           <div class="card">
-            <p>정지선은 최근 5프레임 중 3프레임에서 검출돼야 확정되므로, 프레임이 느리면 정지선을 보고도 코스 모델 전환이 늦어집니다.</p>
-            <p>실행 로그의 단계별 처리 시간을 직접 비교해, 차선 인식(seg)이 101.5 ms로 뷰어를 뺀 한 프레임 122.4 ms의 83%를 차지하는 병목임을 찾았습니다.</p>
-            <p>먼저 보드 전원 모드를 MAXN SUPER로 올려 봤지만 셧다운이 나, 시스템 전체 대신 병목 단계만 고치기로 했습니다.</p>
-            <p>lane_seg.py를 직접 읽어 보니 차선 인식 추론은 이미 GPU였고, 그 직전 전처리(실수 변환·/255·평균 빼기·표준편차 나누기)를 CPU가 512×1024×3 배열을 네 번 훑으며 하고 있어, 입력을 uint8 그대로 GPU로 보내고 변환·정규화를 GPU에서 하도록 바꿨습니다.</p>
-            <p>뷰어 효과를 뺀 같은 기준으로 수정 전 → 후 seg 101.5 → 70.0 ms, 한 프레임 122.4 → 91.7 ms(8.2 → 10.9 FPS)였고, 나머지 단계 합은 20.9 → 21.7 ms로 그대로였습니다.</p>
+            <p>로그 읽는 법(단위 ms = 1/1000초): cam 카메라 읽기 · hsv 색 필터 · seg 차선 인식 · fsm 코스 전환 판단 · lidar 라이다 · plan 주행 판단 모델 · ctrl 모터 명령 · web 화면 전송 · total 한 프레임 전체 · yolo(bg) 물체 인식(따로 실행)</p>
+          </div>
+          <div class="card">
+            <div><h4 class="sec">도전</h4><ul>
+              <li>정지선이 5프레임 중 3프레임에서 보여야 다음 코스 모델로 넘어가므로, 초당 처리 프레임이 적으면 전환이 늦어짐</li>
+              <li>보드 전원 모드를 최대(MAXN SUPER)로 올리면 보드가 꺼져(셧다운), 하드웨어 성능은 더 올릴 수 없음</li></ul></div>
+            <div><h4 class="sec">해결</h4><ul>
+              <li>실행 로그의 단계별 처리 시간으로 병목을 찾음: 차선 인식이 한 프레임 122 ms 중 101 ms(83%)</li>
+              <li>차선 인식 코드(lane_seg.py)를 확인: 신경망은 이미 GPU에서 돌지만, 그 직전의 이미지 정규화(픽셀 값을 신경망 입력 범위로 바꾸는 계산)는 CPU가 이미지 전체를 4번 다시 계산</li>
+              <li>정규화만 GPU로 옮김: 원본 이미지를 그대로 GPU에 보내고 변환은 GPU에서 수행</li></ul></div>
+            <div><h4 class="sec">결과</h4><ul>
+              <li>차선 인식 101.5 → 70.0 ms(31% 단축), 한 프레임 122 → 92 ms, 초당 8.2 → 10.9 프레임 (화면 전송 시간을 뺀 같은 기준, 실행 로그 2건)</li>
+              <li>나머지 단계의 합은 20.9 → 21.7 ms로 그대로여서, 다른 단계로 부담이 넘어가지 않음</li></ul></div>
           </div>
         </div>
       </div>
@@ -432,13 +440,29 @@ video.fit{object-fit:contain}
         </div>
       </div>
       <div class="block">
+        <div class="car" aria-roledescription="carousel" aria-label="그리퍼 시리얼 로그">
+          <figure data-cap="1/21 문제 ①: 전류값 C가 항상 0 → 힘을 읽을 수 없음 (P 위치 · C 전류 · V 속도)"><img class="fit" src="media/gr_log_0121.png" alt="1월 21일 PuTTY 로그: 위치·전류·속도 값, 전류 C가 계속 0" loading="lazy"></figure>
+          <figure data-cap="1/23 물체 없이 닫기: 끝 위치(P≈720)에 닿자 빈 손(EMPTY)으로 판정하고 다시 열림"><img class="fit" src="media/gr_log_0123.png" alt="1월 23일 PuTTY 로그: 닫기 명령 후 Target Reached (EMPTY), safeOpen 호출" loading="lazy"></figure>
+          <figure data-cap="1/24 12:41 문제 ②: 닿아서 멈춘 뒤(V 0)에도 부하 R이 83 → 99%로 계속 오름 = 계속 조임"><img class="fit" src="media/gr_log_0124a.png" alt="1월 24일 12시 41분 PuTTY 로그: 정지 후 부하 826에서 989까지 상승" loading="lazy"></figure>
+          <figure data-cap="1/24 12:46 수정 후: 같은 동작 3회 모두 부하 83% 근처에서 멈춤"><img class="fit" src="media/gr_log_0124b.png" alt="1월 24일 12시 46분 PuTTY 로그: 부하 838, 831, 827에서 정지" loading="lazy"></figure>
+        </div>
+        <div class="txt">
+          <h3 class="btitle">부하 감지 디버깅: 시리얼 로그로 찾은 두 문제</h3>
+          <div class="card">
+            <p>로그 읽는 법: P = 집게 위치(한 바퀴 4096), V = 모터 속도(0 = 멈춤), R = 모터 부하(1000 = 100%, − = 닫는 방향). 제어 루프마다 블루투스로 PC(PuTTY)에 출력했습니다.</p>
+            <p>XC430 모터에는 전류를 재는 항목이 없어 모터 제어 라이브러리의 전류 읽기 함수(C)가 항상 0을 돌려줬고, 모터 메모리의 부하값(Present Load, 126번 주소)을 직접 읽기로 바꿨습니다.</p>
+            <p>부하가 읽힌 뒤에도 물체에 닿아 멈춘 상태(V 0)에서 부하가 83 → 99%로 계속 올라 집게가 계속 조였고, 판정 조건을 고쳐 같은 동작 3회 모두 부하 83% 근처에서 멈추게 했습니다.</p>
+          </div>
+          <div class="card">
+            <div><h4 class="sec">도전</h4><p>외부 센서 없이 모터가 보내는 값만으로 접촉 판단</p></div>
+            <div><h4 class="sec">결과</h4><p>접촉 뒤 계속 조이던 문제 수정, 3회 모두 부하 83% 근처에서 정지</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="block">
         <div class="car r43" aria-roledescription="carousel" aria-label="그리퍼 테스트 영상">
           <figure data-cap="테스트: 1kg 원통형 캔 리프팅"><video src="media/gr_1kg.mp4" poster="media/gr_1kg.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="테스트: 스펀지 파지"><video src="media/gr_sponge.mp4" poster="media/gr_sponge.jpg" muted loop playsinline preload="metadata"></video></figure>
-          <figure data-cap="PuTTY 로그 1/21: 라이브러리 전류 함수 값(C)이 0으로만 읽힘 → Present Load(126번) 주소를 직접 읽도록 변경"><img class="fit" src="media/gr_log_0121.png" alt="1월 21일 PuTTY 로그: 위치·전류·속도 값, 전류 C가 계속 0" loading="lazy"></figure>
-          <figure data-cap="PuTTY 로그 1/23: 물체 없이 닫기 — 끝까지 닫힌 뒤 EMPTY로 판정하고 다시 열림"><img class="fit" src="media/gr_log_0123.png" alt="1월 23일 PuTTY 로그: 닫기 명령 후 Target Reached (EMPTY), safeOpen 호출" loading="lazy"></figure>
-          <figure data-cap="PuTTY 로그 1/24 12:41: 접촉해 멈춘 뒤(V 0)에도 부하 R이 4루프 동안 82.6% → 98.8%로 상승"><img class="fit" src="media/gr_log_0124a.png" alt="1월 24일 12시 41분 PuTTY 로그: 정지 후 부하 826에서 989까지 상승" loading="lazy"></figure>
-          <figure data-cap="PuTTY 로그 1/24 12:46: 같은 동작 3회, 부하 83.8·83.1·82.7%에서 멈춤"><img class="fit" src="media/gr_log_0124b.png" alt="1월 24일 12시 46분 PuTTY 로그: 부하 838, 831, 827에서 정지" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">테스트: 단일 제어 로직의 강체·연성체 파지</h3>
