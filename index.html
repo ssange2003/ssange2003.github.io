@@ -355,9 +355,9 @@ video.fit{object-fit:contain}
 
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="처리 시간 로그와 전처리 코드">
-          <figure data-cap="수정 전 로그 (10-27, 웹 뷰어 켬): 차선 인식(seg) 101.5 ms, 화면 전송(web)을 뺀 한 프레임 122.4 ms (첫 프레임 제외 5프레임 평균, 터미널 출력을 이미지로 옮김) · cam 카메라, seg 차선 인식, web 화면 전송, total 한 프레임"><img class="fit" src="media/log_fps_1027.png" alt="10월 27일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
-          <figure data-cap="lane_seg.py 수정 전후: 이미지 정규화를 CPU(NumPy)에서 GPU로 옮김, 원본 이미지를 그대로 GPU에 보내 변환 (코드 원문, 줄 번호 표기)"><img class="fit" src="media/code_laneseg_gpu.png" alt="lane_seg.py 전처리 수정 전후 코드" loading="lazy"></figure>
-          <figure data-cap="수정 후 로그 (10-28, 웹 뷰어 끔): 차선 인식(seg) 70.0 ms, 한 프레임 91.7 ms (첫 프레임 제외 9프레임 평균). 나머지 단계 합 20.9 → 21.7 ms로 그대로 · cam 카메라, seg 차선 인식, web 화면 전송, total 한 프레임"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
+          <figure data-cap="수정 전: 차선 인식(seg) 101.5 ms · 한 프레임 122 ms (web 제외, 로그 텍스트 재구성)"><img class="fit" src="media/log_fps_1027.png" alt="10월 27일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
+          <figure data-cap="수정: 정규화 CPU → GPU"><img class="fit" src="media/code_laneseg_gpu.png" alt="lane_seg.py 전처리 수정 전후 코드" loading="lazy"></figure>
+          <figure data-cap="수정 후: 차선 인식(seg) 70.0 ms · 한 프레임 92 ms · 나머지 단계 그대로"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">처리 속도: 실행 로그로 병목을 찾아 전처리만 GPU로</h3>
