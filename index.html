@@ -355,15 +355,12 @@ video.fit{object-fit:contain}
 
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="처리 시간 로그와 전처리 코드">
-          <figure data-cap="수정 전 로그 (10-27, 웹 뷰어 켬): 차선 인식(seg) 101.5 ms, 화면 전송(web)을 뺀 한 프레임 122.4 ms (첫 프레임 제외 5프레임 평균, 터미널 출력을 이미지로 옮김)"><img class="fit" src="media/log_fps_1027.png" alt="10월 27일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
+          <figure data-cap="수정 전 로그 (10-27, 웹 뷰어 켬): 차선 인식(seg) 101.5 ms, 화면 전송(web)을 뺀 한 프레임 122.4 ms (첫 프레임 제외 5프레임 평균, 터미널 출력을 이미지로 옮김) · cam 카메라, seg 차선 인식, web 화면 전송, total 한 프레임"><img class="fit" src="media/log_fps_1027.png" alt="10월 27일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
           <figure data-cap="lane_seg.py 수정 전후: 이미지 정규화를 CPU(NumPy)에서 GPU로 옮김, 원본 이미지를 그대로 GPU에 보내 변환 (코드 원문, 줄 번호 표기)"><img class="fit" src="media/code_laneseg_gpu.png" alt="lane_seg.py 전처리 수정 전후 코드" loading="lazy"></figure>
-          <figure data-cap="수정 후 로그 (10-28, 웹 뷰어 끔): 차선 인식(seg) 70.0 ms, 한 프레임 91.7 ms (첫 프레임 제외 9프레임 평균). 나머지 단계 합 20.9 → 21.7 ms로 그대로"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
+          <figure data-cap="수정 후 로그 (10-28, 웹 뷰어 끔): 차선 인식(seg) 70.0 ms, 한 프레임 91.7 ms (첫 프레임 제외 9프레임 평균). 나머지 단계 합 20.9 → 21.7 ms로 그대로 · cam 카메라, seg 차선 인식, web 화면 전송, total 한 프레임"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">처리 속도: 실행 로그로 병목을 찾아 전처리만 GPU로</h3>
-          <div class="card">
-            <p>로그 읽는 법(단위 ms = 1/1000초): cam 카메라 읽기 · hsv 색 필터 · seg 차선 인식 · fsm 코스 전환 판단 · lidar 라이다 · plan 주행 판단 모델 · ctrl 모터 명령 · web 화면 전송 · total 한 프레임 전체 · yolo(bg) 물체 인식(따로 실행)</p>
-          </div>
           <div class="card">
             <div><h4 class="sec">도전</h4><ul>
               <li>정지선이 5프레임 중 3프레임에서 보여야 다음 코스 모델로 넘어가므로, 초당 처리 프레임이 적으면 전환이 늦어짐</li>
@@ -441,16 +438,15 @@ video.fit{object-fit:contain}
       </div>
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="그리퍼 시리얼 로그">
-          <figure data-cap="1/21 문제 ①: 전류값 C가 항상 0 → 힘을 읽을 수 없음 (P 위치 · C 전류 · V 속도)"><img class="fit" src="media/gr_log_0121.png" alt="1월 21일 PuTTY 로그: 위치·전류·속도 값, 전류 C가 계속 0" loading="lazy"></figure>
-          <figure data-cap="1/23 물체 없이 닫기: 끝 위치(P≈720)에 닿자 빈 손(EMPTY)으로 판정하고 다시 열림"><img class="fit" src="media/gr_log_0123.png" alt="1월 23일 PuTTY 로그: 닫기 명령 후 Target Reached (EMPTY), safeOpen 호출" loading="lazy"></figure>
-          <figure data-cap="1/24 12:41 문제 ②: 닿아서 멈춘 뒤(V 0)에도 부하 R이 83 → 99%로 계속 오름 = 계속 조임"><img class="fit" src="media/gr_log_0124a.png" alt="1월 24일 12시 41분 PuTTY 로그: 정지 후 부하 826에서 989까지 상승" loading="lazy"></figure>
-          <figure data-cap="1/24 12:46 수정 후: 같은 동작 3회 모두 부하 83% 근처에서 멈춤"><img class="fit" src="media/gr_log_0124b.png" alt="1월 24일 12시 46분 PuTTY 로그: 부하 838, 831, 827에서 정지" loading="lazy"></figure>
+          <figure data-cap="1/21 문제 ①: 전류값 C가 항상 0 → 힘을 읽을 수 없음 · P 집게 위치, C 전류, V 속도"><img class="fit" src="media/gr_log_0121.png" alt="1월 21일 PuTTY 로그: 위치·전류·속도 값, 전류 C가 계속 0" loading="lazy"></figure>
+          <figure data-cap="1/23 물체 없이 닫기: 끝 위치(P≈720)에 닿자 빈 손(EMPTY)으로 판정하고 다시 열림 · P 집게 위치, V 속도, R 모터 부하"><img class="fit" src="media/gr_log_0123.png" alt="1월 23일 PuTTY 로그: 닫기 명령 후 Target Reached (EMPTY), safeOpen 호출" loading="lazy"></figure>
+          <figure data-cap="1/24 12:41 문제 ②: 닿아서 멈춘 뒤(V 0)에도 부하 R이 83 → 99%로 계속 오름 = 계속 조임 · P 집게 위치, V 속도, R 모터 부하"><img class="fit" src="media/gr_log_0124a.png" alt="1월 24일 12시 41분 PuTTY 로그: 정지 후 부하 826에서 989까지 상승" loading="lazy"></figure>
+          <figure data-cap="1/24 12:46 수정 후: 같은 동작 3회 모두 부하 83% 근처에서 멈춤 · P 집게 위치, V 속도, R 모터 부하"><img class="fit" src="media/gr_log_0124b.png" alt="1월 24일 12시 46분 PuTTY 로그: 부하 838, 831, 827에서 정지" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">부하 감지 디버깅: 시리얼 로그로 찾은 두 문제</h3>
           <div class="card">
-            <p>로그 읽는 법: P = 집게 위치(한 바퀴 4096), V = 모터 속도(0 = 멈춤), R = 모터 부하(1000 = 100%, − = 닫는 방향). 제어 루프마다 블루투스로 PC(PuTTY)에 출력했습니다.</p>
-            <p>XC430 모터에는 전류를 재는 항목이 없어 모터 제어 라이브러리의 전류 읽기 함수(C)가 항상 0을 돌려줬고, 모터 메모리의 부하값(Present Load, 126번 주소)을 직접 읽기로 바꿨습니다.</p>
+            <p>XC430 모터에는 전류를 재는 항목이 없어 모터 제어 라이브러리의 전류 읽기 함수(C)가 항상 0을 돌려줬고, 모터 부하값을 직접 읽기로 바꿨습니다.</p>
             <p>부하가 읽힌 뒤에도 물체에 닿아 멈춘 상태(V 0)에서 부하가 83 → 99%로 계속 올라 집게가 계속 조였고, 판정 조건을 고쳐 같은 동작 3회 모두 부하 83% 근처에서 멈추게 했습니다.</p>
           </div>
           <div class="card">
