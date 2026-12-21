@@ -298,9 +298,9 @@ video.fit{object-fit:contain}
           <div class="card c3">
             <div><h4 class="sec">도전</h4><p>엔코더 없는 JetRacer · 코스마다 다른 판단</p></div>
             <div><h4 class="sec">해결</h4><ul>
-              <li><b>정지 재정의:</b> 0이 2초 이상</li>
+              <li><b>정지 재정의:</b> 스로틀 0이 2초 이상 이어진 구간만 정지 정답</li>
               <li><b>속도 역할 분리:</b> 최소 대역 + 구간 게인</li>
-              <li><b>평가 교체:</b> 부분 폐루프</li>
+              <li><b>평가 추가:</b> 개루프에 부분 폐루프(직전 조향을 모델 출력으로 대체) 병행</li>
               <li><b>차선 인식 재사용:</b> BiSeNet + HSV</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
               <li>전 구간 연속 주행</li>
