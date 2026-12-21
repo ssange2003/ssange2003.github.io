@@ -291,7 +291,7 @@ video.fit{object-fit:contain}
           <figure data-cap="연습 주행 · 3차선 장애물 회피"><video src="media/prac_lane3.mp4" poster="media/prac_lane3.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="연습 주행 · 종이컵 S자 통로"><video src="media/prac_sline.mp4" poster="media/prac_sline.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="연습 주행 · 우회전 → 직진 → 후진 주차 (주차는 규칙 기반)"><video src="media/prac_parking.mp4" poster="media/prac_parking.jpg" muted loop playsinline preload="metadata"></video></figure>
-          <figure data-cap="연습 주행 · 터널 → 탈출 → T 주차 (탈출·주차는 규칙 기반)"><video src="media/prac_tunnel.mp4" poster="media/prac_tunnel.jpg" muted loop playsinline preload="metadata"></video></figure>
+          <figure data-cap="연습 주행 · 터널 → 탈출 → T 주차 (탈출과 주차는 규칙 기반)"><video src="media/prac_tunnel.mp4" poster="media/prac_tunnel.jpg" muted loop playsinline preload="metadata"></video></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">E2E 자율주행: 같은 장애물도 코스마다 다르게 판단</h3>
@@ -308,29 +308,29 @@ video.fit{object-fit:contain}
               <li>부분 폐루프 조향 오차 0.47 → 0.24 (항상 직진 0.28)</li></ul></div>
           </div>
           <div class="card">
-            <div><h4 class="sec">역할</h4><p>데이터 수집·처리·학습 단독 수행, 센서 퓨전 (Subteam Member)</p></div>
-            <p class="span">엔코더도 전원 여유도 없는 고정 하드웨어에서, 사람이 운전한 데이터만으로 코스마다 다른 판단(정지·회피)을 학습해야 했다. 공개 E2E 플래너(ADS-Skynet/e2e-planner)를 엔코더 없는 JetRacer에 맞게 확장해, 카메라 차선 특징과 2D LiDAR 5섹터 입력으로 조향과 스로틀을 함께 출력하게 했다. 차선 인식은 흰 차선으로 사전학습된 BiSeNet을 재학습 없이 사용했다. HSV 전처리로 대회장의 노란 차선을 흰색으로 바꿔, 새 라벨 없이 학습 때와 같은 차선 격자를 얻었다. 객체 인식(YOLO)에는 원본 영상을 넣었다.</p>
-            <p class="span">그중 스로틀은 같은 게인에서도 어떤 구간에서는 과속하고 어떤 구간에서는 정지했다. 다음 날 데이터를 더하자 정지하지 않던 구간에서 정지하기도 했다. 엔코더가 없어 모터 예열과 배터리 전압에 따라 같은 속도에도 날마다 다른 스로틀이 기록됐기 때문이다. 그래서 0이 약 2초 이상 이어진 구간만 정지 정답으로 남기고, 주행 스로틀은 0.80~0.85의 좁은 대역으로 압축해 모델 출력을 거의 일정하게 만들었다. 실제 속도는 코스별 게인 하나로 정해, 재학습 없이 게인만으로 조정할 수 있게 했다. 정지 직후 2프레임만 출발 부스트(0.95 이상)를 따로 뒀다. 엔코더·IMU 추가도 검토했지만, IMU를 넣은 모델은 방향을 ±36° 바꿔 넣어도 조향 방향이 그대로였다. 모델이 IMU보다 직전 조향에 의존하고 있었다.</p>
-            <p class="span">이 의존은 로터리에서 오조향으로 이어졌다. 다음 조향 정답의 99.4%가 직전 조향과 같아서, 크게 돌아 차선이 시야에서 벗어나면 모델이 직전 조향을 반복했다. 드롭아웃·지연·결정 유지 후처리는 반대 방향 조향과 불필요한 조향의 비율까지 증가시켰다. 그래서 학습 때만 직전 조향 입력에 노이즈(σ 0.5)를 더해 차선, LiDAR 입력을 참조하게 했다(아래 오프라인 평가).</p>
-            <p class="span">코스가 바뀌는 시점은 처리 속도가 정했다. 정지선이 5프레임 중 3프레임에서 보여야 다음 코스 모델로 넘어가기 때문이다. 보드 전원 모드를 올리면 보드가 셧다운돼 하드웨어로는 처리 속도를 올릴 수 없었다. 실행 로그에서 차선 인식이 한 프레임 122 ms 중 101 ms(83%)를 차지했다. 신경망은 이미 GPU에서 실행되고 있었지만, 그 앞의 정규화는 CPU가 이미지 전체에 4회 반복하고 있었다. 그래서 이 정규화만 GPU로 옮겼다(아래 처리 속도).</p>
+            <div><h4 class="sec">역할</h4><p>데이터 수집, 처리, 학습 단독 수행, 센서 퓨전 (Subteam Member)</p></div>
+            <p class="span">엔코더도 전원 여유도 없는 고정 하드웨어에서, 사람이 운전한 데이터만으로 코스마다 다른 판단(정지와 회피)을 학습해야 했다. 공개 E2E 플래너(ADS-Skynet/e2e-planner)를 엔코더 없는 JetRacer에 맞게 확장해, 카메라 차선 특징과 2D LiDAR 5섹터 입력으로 조향과 스로틀을 함께 출력하게 했다. 차선 인식은 흰 차선으로 사전학습된 BiSeNet을 재학습 없이 사용했다. HSV 전처리로 대회장의 노란 차선을 흰색으로 바꿔, 새 라벨 없이 학습 때와 같은 차선 격자를 얻었다. 객체 인식(YOLO)에는 원본 영상을 넣었다.</p>
+            <p class="span">그중 스로틀은 같은 게인에서도 어떤 구간에서는 과속하고 어떤 구간에서는 정지했다. 다음 날 데이터를 더하자 정지하지 않던 구간에서 정지하기도 했다. 엔코더가 없어 모터 예열과 배터리 전압에 따라 같은 속도에도 날마다 다른 스로틀이 기록됐기 때문이다. 그래서 0이 약 2초 이상 이어진 구간만 정지 정답으로 남기고, 주행 스로틀은 0.80~0.85의 좁은 대역으로 압축해 모델 출력을 거의 일정하게 만들었다. 실제 속도는 코스별 게인 하나로 정해, 재학습 없이 게인만으로 조정할 수 있게 했다. 정지 직후 2프레임만 출발 부스트(0.95 이상)를 따로 뒀다. 엔코더와 IMU 추가도 검토했지만, IMU를 넣은 모델은 방향을 ±36° 바꿔 넣어도 조향 방향이 그대로였다. 모델이 IMU보다 직전 조향에 의존하고 있었다.</p>
+            <p class="span">이 의존은 로터리에서 오조향으로 이어졌다. 다음 조향 정답의 99.4%가 직전 조향과 같아서, 크게 돌아 차선이 시야에서 벗어나면 모델이 직전 조향을 반복했다. 드롭아웃, 지연, 결정 유지 후처리는 반대 방향 조향과 불필요한 조향의 비율까지 증가시켰다. 그래서 학습 때만 직전 조향 입력에 노이즈(σ 0.5)를 더해 차선, LiDAR 입력을 참조하게 했다.</p>
+            <p class="span">코스가 바뀌는 시점은 처리 속도가 정했다. 정지선이 5프레임 중 3프레임에서 보여야 다음 코스 모델로 넘어가기 때문이다. 보드 전원 모드를 올리면 보드가 셧다운돼 하드웨어로는 처리 속도를 올릴 수 없었다. 실행 로그에서 차선 인식이 한 프레임 122 ms 중 101 ms(83%)를 차지했다. 신경망은 이미 GPU에서 실행되고 있었지만, 그 앞의 정규화는 CPU가 이미지 전체에 4회 반복하고 있었다. 그래서 이 정규화만 GPU로 옮겼다.</p>
           </div>
         </div>
       </div>
 
       <div class="block">
         <div class="car" aria-roledescription="carousel" aria-label="데이터 수집 영상">
-          <figure data-cap="수집 · 3차선: 벽·판 배치 변경 후 반복 주행"><video src="media/col_lane3.mp4" poster="media/col_lane3.jpg" muted loop playsinline preload="metadata"></video></figure>
-          <figure data-cap="수집 · 로터리: 1.4 m 장애물 정지·출발 (2배속)"><video src="media/col_rotary.mp4" poster="media/col_rotary.jpg" muted loop playsinline preload="metadata"></video></figure>
+          <figure data-cap="수집 · 3차선: 벽과 판 배치 변경 후 반복 주행"><video src="media/col_lane3.mp4" poster="media/col_lane3.jpg" muted loop playsinline preload="metadata"></video></figure>
+          <figure data-cap="수집 · 로터리: 1.4 m 장애물 정지와 출발 (2배속)"><video src="media/col_rotary.mp4" poster="media/col_rotary.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="수집 · 일반 코스 (2배속)"><video src="media/col_normal.mp4" poster="media/col_normal.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="수집 · 일반 코스 차선 끊긴 구간 (2배속)"><video src="media/col_hole.mp4" poster="media/col_hole.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="수집 · 일반 코스 빠른 주행 (2배속)"><video src="media/col_fast.mp4" poster="media/col_fast.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="수집 · 터널 오른쪽 벽 (2배속)"><video src="media/col_tunnel.mp4" poster="media/col_tunnel.jpg" muted loop playsinline preload="metadata"></video></figure>
         </div>
         <div class="txt">
-          <h3 class="btitle">데이터 수집: 3차선·로터리 수집 방식</h3>
+          <h3 class="btitle">데이터 수집: 3차선과 로터리 수집 방식</h3>
           <div class="card"><ul>
               <li><b>수집:</b> 게임패드 운전 + 웹 뷰어 녹화, 초당 약 9.3행</li>
-              <li><b>3차선:</b> 회피 규칙 + 벽·기둥 배치 변경</li>
+              <li><b>3차선:</b> 회피 규칙 + 벽과 기둥 배치 변경</li>
               <li><b>로터리:</b> 조향 입력이 간헐적인 세션 다수(조향 0 비율 46~70%) → 차선 추종, 정지 데이터 보강</li></ul>
           </div>
         </div>
@@ -343,7 +343,7 @@ video.fit{object-fit:contain}
         <div class="txt">
           <h3 class="btitle">데이터 가공: 속도 매핑</h3>
           <div class="card">
-            <p>코스·수집일마다 다른 주행 스로틀 라벨을 모터 구동 대역으로 압축하여 하나의 대역으로 통일. 주행 라벨 표준편차 0.108 → 0.0097.</p>
+            <p>코스와 수집일마다 다른 주행 스로틀 라벨을 모터 구동 대역으로 압축하여 하나의 대역으로 통일. 주행 라벨 표준편차 0.108 → 0.0097.</p>
           </div>
         </div>
       </div>
@@ -359,15 +359,15 @@ video.fit{object-fit:contain}
       </div>
 
       <div class="block">
-        <div class="car" aria-roledescription="carousel" aria-label="개루프·부분 폐루프 비교">
-          <figure data-cap="개루프 1위 모델 2 ↔ 부분 폐루프 1위 모델 3"><img class="fit" src="media/e2e_openloop_vs_partial.png" alt="모델 3개의 개루프·부분 폐루프 조향 오차와 직진 중 오조향·회전 추종 비율" loading="lazy"></figure>
-          <figure data-cap="3차선 모델 노이즈 없음 ↔ σ 1.0: 개루프 오차 0.133 → 0.276 ↔ 부분 폐루프 직전 출력 의존 R² 0.88 → 0.45"><img class="fit" src="media/e2e_openloop_vs_closed.png" alt="노이즈 없이·넣고 학습한 모델의 녹화 오차(MAE)와 자기 과거 설명력 R² 비교" loading="lazy"></figure>
+        <div class="car" aria-roledescription="carousel" aria-label="개루프와 부분 폐루프 비교">
+          <figure data-cap="개루프 1위 모델 2 ↔ 부분 폐루프 1위 모델 3"><img class="fit" src="media/e2e_openloop_vs_partial.png" alt="모델 3개의 개루프와 부분 폐루프 조향 오차와 직진 중 오조향과 회전 추종 비율" loading="lazy"></figure>
+          <figure data-cap="3차선 모델 노이즈 없음 ↔ σ 1.0: 개루프 오차 0.133 → 0.276 ↔ 부분 폐루프 직전 출력 의존 R² 0.88 → 0.45"><img class="fit" src="media/e2e_openloop_vs_closed.png" alt="노이즈 없이 학습한 모델과 넣고 학습한 모델의 녹화 오차(MAE)와 자기 과거 설명력 R² 비교" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">오프라인 평가: 개루프 오차가 숨긴 직전 조향 의존</h3>
           <div class="card">
             <p>다음 조향 정답의 98.5~99.5%가 직전 조향과 같아, 사람의 직전 조향을 넣고 오차를 계산하는 개루프에서는 직전 조향 복사만으로도 오차가 0.03이었다. 그래서 학습에 쓰지 않은 주행 15개로, 센서는 녹화값 그대로 두고 직전 조향만 모델 자신의 출력으로 채우는 부분 폐루프 평가를 병행했다.</p>
-            <p>모델 1은 수집 기준 없이 모은 데이터로, 모델 2는 어떤 장면에 어떤 조향을 정답으로 수집할지 기준을 정해 모델이 오해할 만한 오답을 수집 단계에서 배제한 데이터로 학습했다. 모델 3은 모델 2 데이터에 후처리(정답 롤링 평균·속도 정리·8배 증강)와 직전 조향 노이즈(σ 0.5, 20% 제거)까지 더해 학습했다. 개루프에서는 모델 2가 0.10으로 가장 좋았지만, 부분 폐루프에서는 0.47로 항상 직진(0.28)보다도 나빴다. 모델 3은 부분 폐루프 오차 0.24, 직진 중 오조향 비율 63 → 30%, 회전 추종 61 → 86%로 가장 좋았다.</p>
+            <p>모델 1은 수집 기준 없이 모은 데이터로, 모델 2는 어떤 장면에 어떤 조향을 정답으로 수집할지 기준을 정해 모델이 오해할 만한 오답을 수집 단계에서 배제한 데이터로 학습했다. 모델 3은 모델 2 데이터에 후처리(정답 롤링 평균, 속도 정리, 8배 증강)와 직전 조향 노이즈(σ 0.5, 20% 제거)까지 더해 학습했다. 개루프에서는 모델 2가 0.10으로 가장 좋았지만, 부분 폐루프에서는 0.47로 항상 직진(0.28)보다도 나빴다. 모델 3은 부분 폐루프 오차 0.24, 직진 중 오조향 비율 63 → 30%, 회전 추종 61 → 86%로 가장 좋았다.</p>
           </div>
         </div>
       </div>
