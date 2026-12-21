@@ -157,6 +157,11 @@ video.fit{object-fit:contain}
 .block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .block.rev .car{order:2}
 .block.gapy{margin-block:32px}
+/* 짧은 글(좌우 배치 기준 4줄 이하): 소주제, 사진, 글 순서로 세로 배치 */
+.block.under{grid-template-columns:minmax(0,1fr)}
+.block.under .txt{display:contents}
+.block.under .btitle{order:-1}
+.block.under .card{justify-content:center}
 /* 소주제(전체 폭) 아래 사진과 글이 좌우 */
 .block.side .txt{display:contents}
 .block.side .btitle{grid-column:1/-1;grid-row:1}
@@ -328,7 +333,7 @@ video.fit{object-fit:contain}
         </div>
       </div>
 
-      <div class="block side rev">
+      <div class="block under">
         <div class="car" aria-roledescription="carousel" aria-label="데이터 수집 영상">
           <figure data-cap="수집 · 3차선: 벽과 판 배치 변경 후 반복 주행"><video src="media/col_lane3.mp4" poster="media/col_lane3.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="수집 · 로터리: 1.4 m 장애물 정지와 출발 (2배속)"><video src="media/col_rotary.mp4" poster="media/col_rotary.jpg" muted loop playsinline preload="metadata"></video></figure>
@@ -347,7 +352,7 @@ video.fit{object-fit:contain}
         </div>
       </div>
 
-      <div class="block side">
+      <div class="block under">
         <div class="car" aria-roledescription="carousel" aria-label="속도 매핑 전후 라벨 분포">
           <figure data-cap="스로틀 정답: 수집 원본(검정) → 속도 매핑 후(남색), 표준편차 0.108 → 0.0097"><img class="fit" src="media/speed_label_dot.jpg" alt="코스별 주행 스로틀 라벨 점도표: 수집 원본은 코스마다 중앙값이 다르고, 속도 매핑 후에는 한 대역으로 모임" loading="lazy"></figure>
         </div>
@@ -420,7 +425,7 @@ video.fit{object-fit:contain}
           </div>
         </div>
       </div>
-      <div class="block side rev">
+      <div class="block under">
         <div class="car" aria-roledescription="carousel" aria-label="그리퍼 모델링과 실물">
           <figure data-cap="랙-피니언 그리퍼 모델링"><img class="fit" src="media/gr_model.jpg" alt="랙-피니언 그리퍼 3D 모델" loading="lazy"></figure>
           <figure data-cap="실물 정면: 랙 위 양쪽 집게"><img class="fit" src="media/gr_build_front.jpg" alt="3D 프린팅으로 출력해 조립한 랙-피니언 그리퍼 정면" loading="lazy"></figure>
@@ -468,7 +473,7 @@ video.fit{object-fit:contain}
           </div>
         </div>
       </div>
-      <div class="block side">
+      <div class="block under">
         <div class="car r43" aria-roledescription="carousel" aria-label="그리퍼 테스트 영상">
           <figure data-cap="테스트 · 1kg 캔 들기"><video src="media/gr_1kg.mp4" poster="media/gr_1kg.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="테스트 · 스펀지 파지"><video src="media/gr_sponge.mp4" poster="media/gr_sponge.jpg" muted loop playsinline preload="metadata"></video></figure>
@@ -511,9 +516,10 @@ video.fit{object-fit:contain}
           </div>
         </div>
       </div>
-      <div class="block side">
+      <div class="block under">
         <div class="car" aria-roledescription="carousel" aria-label="확장한 차체 사진">
           <figure data-cap="3층으로 확장한 차체와 무한궤도"><img class="fit" src="media/gn_chassis.jpg" alt="측면에서 본 3층 구조의 무한궤도 로봇" loading="lazy"></figure>
+          <figure data-cap="뎁스 카메라와 그리퍼를 장착한 전면"><img class="fit" src="media/gn_front.jpg" alt="뎁스 카메라 아래 그리퍼를 장착한 무한궤도 로봇 전면" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">차체 확장: 3층 구조와 무한궤도</h3>
@@ -524,10 +530,12 @@ video.fit{object-fit:contain}
           </div>
         </div>
       </div>
-      <div class="block side rev">
+      <div class="block under">
         <div class="car" aria-roledescription="carousel" aria-label="그리퍼 테스트 영상과 코드">
           <figure data-cap="그리퍼 테스트: 블록 파지와 놓기"><video src="media/gn_grasp.mp4" poster="media/gn_grasp.jpg" muted loop playsinline preload="metadata"></video></figure>
           <figure data-cap="linear.y를 펌웨어로 전달하도록 수정한 상위 노드"><img class="fit" src="media/gn_code.jpg" alt="linear.y 값을 전달하는 turtlebot3.cpp 코드와 빌드 완료 화면" loading="lazy"></figure>
+          <figure data-cap="linear.y 명령 발행 테스트 (y = 1.0)"><img class="fit" src="media/gn_topic.jpg" alt="ros2 topic pub으로 /cmd_vel의 linear.y에 1.0을 발행하는 화면" loading="lazy"></figure>
+          <figure data-cap="조작 화면 시험판: 주행 속도와 그리퍼(Y) 값을 함께 표시"><img class="fit" src="media/gn_teleop.jpg" alt="주행 속도와 그리퍼 값을 함께 출력하는 키보드 조작 화면" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">그리퍼 명령: 주행과 그리퍼를 메시지 하나로 제어</h3>
@@ -535,6 +543,20 @@ video.fit{object-fit:contain}
               <li><b>상위 노드:</b> /cmd_vel의 linear.y를 펌웨어로 전달</li>
               <li><b>펌웨어:</b> 0이 아닌 값만 목표 위치(각도)로 저장해 유지</li>
               <li><b>확인:</b> 블록 파지와 놓기 동작</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="block under">
+        <div class="car" aria-roledescription="carousel" aria-label="주행 보정 확인 화면">
+          <figure data-cap="RViz: 제자리 회전 중 오도메트리 방향 기록"><img class="fit" src="media/gn_rviz_rot.jpg" alt="RViz 격자 위에 부채꼴로 기록된 오도메트리 방향 화살표" loading="lazy"></figure>
+          <figure data-cap="rqt: 주행 후 오도메트리 위치 확인 (원점에서 약 1.3 m)"><img class="fit" src="media/gn_rqt_odom.jpg" alt="rqt 토픽 모니터에 표시된 오도메트리 위치와 방향 값" loading="lazy"></figure>
+        </div>
+        <div class="txt">
+          <h3 class="btitle">주행 보정: 휠 간격과 EKF</h3>
+          <div class="card"><ul>
+              <li><b>휠 간격:</b> 0.160 → 0.185 m, 직진, 회전 오차의 절충값</li>
+              <li><b>EKF:</b> 휠 속도와 IMU 방향, 각속도 사용, 가속도 제외</li>
+              <li><b>확인:</b> RViz와 rqt로 회전 방향과 이동 거리 확인</li></ul>
           </div>
         </div>
       </div>
@@ -669,7 +691,7 @@ video.fit{object-fit:contain}
       var w = m.tagName === 'VIDEO' ? m.videoWidth : m.naturalWidth, h = m.tagName === 'VIDEO' ? m.videoHeight : m.naturalHeight;
       if (!w || !h) return;
       stage.style.aspectRatio = w + ' / ' + h;
-      var maxH = window.innerHeight * (car.hasAttribute('data-full') ? 0.7 : 0.36);
+      var maxH = window.innerHeight * (car.hasAttribute('data-full') ? 0.7 : car.closest('.under') ? 0.5 : 0.36);
       stage.style.maxWidth = Math.round(Math.min(w, maxH * w / h)) + 'px';
     }
     items.forEach(function(f){ var m = f.querySelector('img,video'); if (!m) return;
