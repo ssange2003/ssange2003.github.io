@@ -470,10 +470,10 @@ video.fit{object-fit:contain}
           <div class="card c3">
             <div><h4 class="sec">도전</h4><p>TurtleBot3에 층, 무한궤도, 그리퍼를 더하면서, 기존 ROS 2 패키지와 시뮬레이션 일치 유지</p></div>
             <div><h4 class="sec">해결</h4><ul>
-              <li><b>3층 확장:</b> 400 mm 규격 안</li>
-              <li>linear.y로 그리퍼 위치 명령</li>
-              <li>휠 간격 재설정: 0.160 → 0.185 m</li>
-              <li>EKF 입력에서 가속도 제외</li></ul></div>
+              <li><b>3층 확장:</b> 400 mm 규격 안, 기존 구동축 연장, URDF는 높이만 반영</li>
+              <li><b>그리퍼 명령:</b> 버려지던 /cmd_vel의 linear.y를 펌웨어까지 전달, 위치 명령으로 유지</li>
+              <li><b>휠 간격 재설정:</b> 0.160 → 0.185 m, 직진과 회전이 함께 맞는 지점</li>
+              <li><b>EKF 입력 조정:</b> 휠 속도와 IMU 방향, 각속도 사용, 가속도 제외</li></ul></div>
             <div><h4 class="sec">결과</h4><ul>
               <li>대회 2개 분야 최우수상</li></ul></div>
           </div>
