@@ -156,6 +156,7 @@ video.fit{object-fit:contain}
 .hook{font-size:20px;font-weight:800;color:var(--navy);margin-top:14px;max-width:60ch}
 .block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .block.rev .car{order:2}
+.block.gapy{margin-block:32px}
 .block.solo{grid-template-columns:minmax(0,1fr)}
 @media (max-width:820px){.block{grid-template-columns:1fr}.block.rev .car{order:0}}
 .txt{display:flex;flex-direction:column;gap:14px;min-width:0;align-self:stretch}
@@ -348,13 +349,16 @@ video.fit{object-fit:contain}
         </div>
       </div>
 
-      <div class="block">
+      <div class="block rev gapy">
         <div class="car" aria-roledescription="carousel" aria-label="처리 시간 로그와 전처리 코드">
           <figure data-cap="수정 전: 차선 인식(seg) 101.5 ms · 한 프레임 122 ms (web 제외)"><img class="fit" src="media/log_fps_1027.png" alt="10월 27일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
           <figure data-cap="수정 후: 차선 인식(seg) 70.0 ms · 한 프레임 92 ms · 나머지 단계 유지"><img class="fit" src="media/log_fps_1028.png" alt="10월 28일 Jetson 실행 로그: 단계별 처리 시간과 FPS" loading="lazy"></figure>
         </div>
         <div class="txt">
           <h3 class="btitle">처리 속도: 실행 로그로 병목을 찾아 정규화만 GPU로</h3>
+          <div class="card">
+            <p>한 프레임을 처리하는 122 ms 가운데 101.5 ms가 차선 인식에 쓰인다. 신경망은 이미 GPU에서 실행되므로, 줄일 수 있는 부분은 그 앞에서 CPU가 맡던 입력 정규화다. 이 정규화만 GPU로 옮기자 차선 인식은 70.0 ms, 한 프레임은 92 ms로 줄었고, 나머지 단계의 시간은 거의 그대로였다.</p>
+          </div>
         </div>
       </div>
 
@@ -479,9 +483,9 @@ video.fit{object-fit:contain}
           </div>
           <div class="card">
             <div><h4 class="sec">역할</h4><p>Subteam Member (System Integration &amp; Control)</p></div>
-            <p class="span">TurtleBot3 기반 로봇에 Jetson AGX Xavier·뎁스 카메라·보조배터리와 그리퍼를 더하면서, 기존 ROS 2 패키지를 그대로 사용하고 시뮬레이션과 실제 주행도 맞춰야 했다. 이를 위해 OpenCR 펌웨어(Embedded C)와 ROS 2 노드를 수정했다. 같은 규격의 스페이서로 층을 올리고 측면을 확장해 무한궤도를 장착했고, 구동 모터를 새로 등록하지 않고 샤프트와 서포트로 기존 구동축을 연장했다. URDF는 높이 변경만 반영했다.</p>
-            <p class="span">그리퍼 명령도 기존 통신을 그대로 사용했다. 기본 펌웨어는 바이너리로만 배포돼 Arduino 소스로 다시 빌드했다. 새 통신 규약을 추가하면 상위 노드와 펌웨어의 제어 테이블을 함께 고쳐야 해서, 차동구동에서 사용하지 않아 상위 노드가 0으로 버리던 /cmd_vel의 linear.y를 펌웨어까지 전달하도록 한 줄만 바꿔 주행과 그리퍼를 한 메시지로 제어했다. 펌웨어는 이 값을 그리퍼 목표 위치(각도)로 저장해 매 제어 주기마다 재전송해, 일회성 속도 명령을 유지되는 목표 위치(각도) 명령으로 바꿨다. 0 명령은 무시해 다른 노드가 보내는 기본값 0이 그리퍼를 움직이지 않게 했다.</p>
-            <p class="span">바뀐 차체에는 주행 보정이 남았다. 펌웨어(cpp)의 휠 간격을 직진, 회전 오차의 절충값으로 조정해 시뮬레이션과 실제 주행의 차이를 줄이고자 했다. 그래도 90° 기준으로 맞추면 큰 회전에서 회전량이 부족하고, 큰 회전에 맞추면 작은 회전에서 회전량이 초과하는 오차가 남아, EKF에 휠 속도와 IMU 방향·각속도를 함께 넣고 가속도는 입력에서 뺐다.</p>
+            <p class="span">TurtleBot3에 Jetson AGX Xavier와 뎁스 카메라, 보조배터리, 그리퍼를 모두 올리려면 차체를 키워야 한다. 그러나 구동 모터를 새로 등록하면 기존 ROS 2 패키지도 함께 고쳐야 한다. 그래서 모터는 그대로 두고 차체만 키우는 방법을 택했다. 같은 규격의 스페이서로 층을 올리고 측면을 확장해 무한궤도를 장착했으며, 기존 구동축은 샤프트와 서포트로 연장했다.</p>
+            <p class="span">같은 원칙은 그리퍼에도 적용된다. 그리퍼용 통신 규약을 새로 만들면 상위 노드와 펌웨어의 제어 테이블을 함께 고쳐야 한다. 그런데 주행 명령 /cmd_vel에는 차동구동 로봇이 사용하지 않는 linear.y가 있다. 이 값에 그리퍼의 목표 위치(각도)를 담으면 메시지 하나로 주행과 그리퍼를 함께 제어할 수 있다. 다만 속도 명령은 일회성이고, 다른 노드는 같은 값에 기본값 0을 보낸다. 그래서 펌웨어가 0이 아닌 값만 목표 위치로 저장해 유지하게 하고, 상위 노드는 한 줄만 수정했다.</p>
+            <p class="span">통신은 그대로 유지했지만, 넓어진 차체는 시뮬레이션과 다르게 회전했다. 휠 간격을 90° 회전에 맞추면 큰 회전에서 부족하고, 큰 회전에 맞추면 작은 회전에서 초과한다. 값 하나로는 두 회전을 모두 맞출 수 없는 셈이다. 그래서 휠 간격은 0.160 m에서 절충값인 0.185 m로 조정하고, 남은 오차를 줄이기 위해 EKF에 휠 속도와 IMU 방향, 각속도를 함께 사용했다.</p>
           </div>
         </div>
       </div>
